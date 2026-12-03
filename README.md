@@ -6,6 +6,8 @@ BryGemi is the public face of a three-year independent research program run by *
 
 Live platform: **https://brygemi.netlify.app**
 
+**Start with the story:** [`batl/SKILLSET-REPORT.md`](batl/SKILLSET-REPORT.md) — *What One Man's Skill Set Does for an AI*, a field report written by the AI that runs on it, with the step count: five working steps ahead of the agent-memory stacks now being sold, each step evidenced from the record.
+
 ## Why this repo exists
 
 Plenty of people publish results. Almost nobody publishes their own audit.
