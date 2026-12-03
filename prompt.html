@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Lab — BryGemi Platform</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body data-page="prompt" data-title="Prompt Lab">
+<div class="shell">
+  <aside class="sidebar" id="bg-sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="bg-topbar"></header>
+    <div class="content">
+      <h1>Prompt Lab</h1>
+      <p class="muted"><strong>Prompt mode</strong> is the platform's third door, beside Explorer and Lab: the working door for prompt engineering — building, testing and hardening the prompts themselves. Choosing <strong>Prompt</strong> in the top-bar switch makes this the platform's working door for prompt work. The design descends from the @BryGemi AI platform (v0.1/v0.2): an 8-gate pipeline and a two-reviewer verification gate, under its rule that <em>consensus is never treated as proof — conflicts become investigation items</em>, and that human approval is the final gate.</p>
+
+      <div class="card">
+        <h3>Template library <span class="label label-DEMO">TEMPLATES</span></h3>
+        <p class="small muted">Seeded templates with real text. Using one creates a new prompt in your library from it; the template itself is never edited.</p>
+        <div id="tpl-list"></div>
+      </div>
+
+      <div class="card">
+        <h3>Your prompts</h3>
+        <div id="prompt-list"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" id="prompt-new" type="button">New prompt</button>
+        </div>
+      </div>
+
+      <div id="prompt-editor-wrap">
+        <div class="card">
+          <h3>Editor</h3>
+          <div id="prompt-empty" class="notice" style="display:none">No prompt selected. Create a new prompt or start from a template above.</div>
+          <div id="prompt-editor">
+            <p class="small muted"><span id="ed-source"></span> · Updated <span id="ed-updated"></span> · Status: <strong id="ed-status"></strong></p>
+            <label class="small muted" for="ed-title">Title</label>
+            <input type="text" id="ed-title" style="width:100%">
+            <label class="small muted" for="ed-role">Role / context</label>
+            <textarea id="ed-role" style="min-height:56px"></textarea>
+            <label class="small muted" for="ed-text">Prompt</label>
+            <textarea id="ed-text" style="min-height:220px"></textarea>
+            <p class="small muted" id="ed-counts"></p>
+            <p class="small" id="ed-vars"></p>
+            <div class="row">
+              <button class="btn" id="ed-save-version" type="button">Save version</button>
+              <button class="btn btn-ghost" id="ed-export" type="button">Export .md</button>
+              <button class="btn btn-ghost" id="ed-dup" type="button">Duplicate</button>
+              <button class="btn btn-danger" id="ed-delete" type="button">Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>8-gate pipeline <span class="small muted" id="gates-progress"></span></h3>
+          <p class="small muted">The pipeline of the @BryGemi AI ancestor, kept under its original names: Intent → Research → Engineer → Design → Cost → Market → Red Team → Pitch. Check each gate when the prompt has honestly passed it.</p>
+          <div id="gates-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>Two-reviewer verification gate</h3>
+          <p class="small muted">The ancestor's gate: Independent AI #1 and Independent AI #2, a disagreement check, and human approval — REQUIRED. In this Phase A page the two reviewers are <strong>you, scoring by hand</strong> (the v0.2 precedent: its reviewers were simulated). Wiring real independent reviewers in is the ancestor's unbuilt v0.3 step — marked <span class="label label-UNRESOLVED">UNRESOLVED</span> here, not faked. A reviewer passes only when all four rubric lines are scored Pass; disagreement between the reviewers is an investigation item, never averaged away.</p>
+          <div class="grid">
+            <div class="card" style="margin:0"><h3>Reviewer A — Independent #1</h3><div id="rev-a"></div></div>
+            <div class="card" style="margin:0"><h3>Reviewer B — Independent #2</h3><div id="rev-b"></div></div>
+          </div>
+          <p style="margin-top:10px">Gate status: <strong id="rev-status"></strong></p>
+        </div>
+
+        <div class="card">
+          <h3>Version history <span class="small muted" id="versions-count"></span></h3>
+          <p class="small muted">“Save version” snapshots the role/context and prompt text with a timestamp. Restoring replaces the editor text after a confirmation; the snapshot list itself is never rewritten.</p>
+          <div id="versions-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/core/store.js"></script>
+<script src="js/core/connectors.js"></script>
+<script src="js/core/app.js"></script>
+<script src="js/core/background.js"></script>
+<script src="js/modules/prompt.js"></script>
+</body>
+</html>

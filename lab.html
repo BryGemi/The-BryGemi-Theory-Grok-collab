@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab — BryGemi Platform</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body data-page="lab" data-title="Lab">
+<div class="shell">
+  <aside class="sidebar" id="bg-sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="bg-topbar"></header>
+    <div class="content">
+      <h1>Lab</h1>
+      <div id="lab-explain"></div>
+
+      <div class="card">
+        <h3>First citizen run — the BATL chain verification</h3>
+        <p>The chain is computed for real, in your browser, at full precision: φ = 12.7328° (event-local), |b| = 3/√2, α = −|b|·cos φ, β = −|b|·sin φ, z on the chosen |z| branch, Γ = 3|1 + z²|. Canon constants are the amended canon (Bryan's decision, 2026-11-17).</p>
+        <p><strong>Criteria — declared here, before any run, and never moved after results are seen:</strong> a computed value passes if its absolute deviation from the canon constant is ≤ 1e-12. The null test's criterion and the control re-run's criterion are stated in their results and were fixed in the engine before the first run. Every run writes an audit entry and a Feed card.</p>
+        <div class="row">
+          <button class="btn" id="run-single" type="button">Single run</button>
+          <button class="btn btn-ghost" id="run-fork" type="button">Fork — both ways</button>
+          <button class="btn btn-ghost" id="run-null" type="button">Null test</button>
+          <button class="btn btn-ghost" id="run-control" type="button">Control re-run</button>
+        </div>
+        <p class="small muted">Run types: <strong>single</strong> (canon default branch, judged against canon) · <strong>fork-both-ways</strong> (both |z| branches, each judged against its own branch's constant — never mixed silently) · <strong>null test</strong> (the pre-rounded φ = 12.73° artifact input, which the test must catch) · <strong>control re-run</strong> (identical computation twice, byte-compared).</p>
+      </div>
+
+      <div id="lab-output"></div>
+
+      <div class="card">
+        <h3>What is not wired yet — honestly</h3>
+        <p>The rest of the sim stack (Q1–Q7 testbeds) and IBM Quantum hardware runs are <span class="label label-UNRESOLVED">UNRESOLVED</span> for in-platform execution — they arrive in Phase B, behind the same audit protocol. IBM time is never spent from this page in Phase A. The chain verification above is real and complete; nothing else here pretends to run.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/core/store.js"></script>
+<script src="js/core/connectors.js"></script>
+<script src="js/core/app.js"></script>
+<script src="js/core/background.js"></script>
+<script src="js/chain.js"></script>
+<script src="js/modules/lab.js"></script>
+</body>
+</html>

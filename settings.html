@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings — BryGemi Platform</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body data-page="settings" data-title="Settings">
+<div class="shell">
+  <aside class="sidebar" id="bg-sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="bg-topbar"></header>
+    <div class="content">
+      <h1>Settings</h1>
+      <p class="muted">Every control here really works and persists in this browser. There is no account server in Phase A — your settings, projects, skills, chat and audit entries live in this browser's local storage, and this page says so plainly.</p>
+
+      <div class="card">
+        <h3>Search</h3>
+        <div class="toggle-row">
+          <div><strong>Search provider</strong><br><span class="small muted">The sidebar search bar everywhere uses this provider. "Platform" searches the platform itself — projects, premises, skills, feed, connectors. External providers open in a new tab with your query.</span></div>
+          <select id="set-provider" aria-label="Search provider">
+            <option value="platform">Platform (internal)</option>
+            <option value="google">Google</option>
+            <option value="duckduckgo">DuckDuckGo</option>
+            <option value="bing">Bing</option>
+            <option value="brave">Brave</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Modes and sections</h3>
+        <div class="toggle-row">
+          <div><strong>Default mode</strong><br><span class="small muted">Explorer is guided and plain-language; Lab is full precision and full provenance; Prompt Engineering is the prompt-work door (the Prompt Lab). Same core, same audit log. The top-bar switch changes the current mode; this sets the default.</span></div>
+          <select id="set-mode-default" aria-label="Default mode">
+            <option value="explorer">Explorer</option>
+            <option value="lab">Lab</option>
+            <option value="prompt">Prompt Engineering</option>
+          </select>
+        </div>
+        <div class="toggle-row">
+          <div><strong>Physics section</strong><br><span class="small muted">Off removes Physics from the sidebar and the feed. The data is untouched.</span></div>
+          <label class="switch"><input type="checkbox" id="set-physics"><span class="track"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div><strong>Councils section</strong><br><span class="small muted">Off removes Councils from the sidebar. Defaults to off: council membership (who "the 3" are) is UNRESOLVED until Bryan defines it.</span></div>
+          <label class="switch"><input type="checkbox" id="set-councils"><span class="track"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div><strong>Theme</strong><br><span class="small muted">The amber BryGemi dark theme is the default look.</span></div>
+          <select id="set-theme" aria-label="Theme">
+            <option value="dark">Dark (amber)</option>
+            <option value="light">Light (amber)</option>
+          </select>
+        </div>
+        <div class="toggle-row">
+          <div><strong>Background motion</strong><br><span class="small muted">The event horizon and solar-system background, kept faint and slow on purpose. Off leaves the horizon in place as a still image and stops all background motion.</span></div>
+          <label class="switch"><input type="checkbox" id="set-bgmotion"><span class="track"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div><strong>Honesty labels</strong><br><span class="small muted">ESTABLISHED / HYPOTHESIS / UNRESOLVED / MODELED / PROJECTION / DEMO ride on every number and card. This is a principle of the platform, not a preference — it is listed here so you can see it, and it is not switchable.</span></div>
+          <span class="label label-ESTABLISHED">ALWAYS ON</span>
+        </div>
+        <p><a href="skills.html">Skills manager →</a> <span class="small muted">(add skills, switch them on and off)</span></p>
+      </div>
+
+      <div class="card">
+        <h3>Data</h3>
+        <div class="row">
+          <button class="btn" id="set-export" type="button">Export everything</button>
+          <a class="btn btn-ghost" href="audit.html">View the audit log</a>
+          <button class="btn btn-danger" id="set-reset" type="button">Reset platform data</button>
+        </div>
+        <p class="small muted" id="export-note">Export downloads one self-contained JSON file: profile, settings, projects, skills, prompts, feed, audit log, chat history. Projects classed PRIVATE-PATENT are refused into any export and named in the export note instead.</p>
+      </div>
+
+      <div class="card">
+        <h3>About</h3>
+        <p><strong>BryGemi Platform v5.</strong> The work up front — a feed of results and receipts first, the sections behind it. Front page rebuilt 2026-11-26; the platform core was built 2026-11-18 from the BryGemi Investor Platform v3.1.3 design system and the BATL stack.</p>
+        <p>Credits: <strong>Bryan Houk (@BryGemi)</strong> — author and owner of the work this platform carries — and the collaboration (Bryan Houk × Muse). © 2024–2026 BryGemi.</p>
+        <p class="small muted">Not deployed. Deployment waits for Bryan's explicit go, as does everything public.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/core/store.js"></script>
+<script src="js/core/connectors.js"></script>
+<script src="js/core/app.js"></script>
+<script src="js/core/background.js"></script>
+<script src="js/modules/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* BryGemi Platform v4 — base.css */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:15px;
+  line-height:1.55;
+}
+a{color:var(--amber-soft)}
+a:hover{color:var(--amber)}
+h1{font-size:24px;margin:0 0 6px}
+h2{font-size:18px;margin:22px 0 8px}
+h3{font-size:15px;margin:14px 0 6px}
+p{margin:6px 0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.mono{font-family:var(--mono);font-size:13px;word-break:break-all}
+button{font-family:var(--font)}
+input,select,textarea{
+  background:var(--bg2);color:var(--text);
+  border:1px solid var(--line);border-radius:10px;
+  padding:9px 12px;font-family:var(--font);font-size:14px;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:0}
+textarea{width:100%;min-height:84px;resize:vertical}
+::placeholder{color:var(--muted)}
+
+/* Animated background (js/core/background.js) — Bryan's scene, 2026-11-18:
+ * a translucent BryGemi event horizon deep behind everything, the solar
+ * system in front of it and underneath all content. Faint and slow on
+ * purpose ("light enough it doesn't bother the user"): 16% opacity in the
+ * dark theme, 8% in light, one full turn per 360 s, edges faded out by a
+ * radial mask so the square source image never shows a corner. */
+.bg-horizon{
+  position:fixed;left:50%;top:50%;width:160vmax;height:160vmax;
+  transform:translate(-50%,-50%);
+  background:url(../assets/event-horizon.jpg) center/cover no-repeat;
+  border-radius:50%;opacity:.16;z-index:0;pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle,#000 52%,transparent 71%);
+  mask-image:radial-gradient(circle,#000 52%,transparent 71%);
+  animation:bg-spin 360s linear infinite;
+}
+@keyframes bg-spin{
+  from{transform:translate(-50%,-50%) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+html[data-theme="light"] .bg-horizon{opacity:.08}
+#bg-solar{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
+html[data-theme="light"] #bg-solar{opacity:.3}
+.shell{position:relative;z-index:1}
+.bg-motion-off .bg-horizon{animation:none}
+@media (prefers-reduced-motion: reduce){
+  .bg-horizon{animation:none}
+}

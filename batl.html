@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BATL — the method — BryGemi Platform</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body data-page="batl" data-title="BATL — the method">
+<div class="shell">
+  <aside class="sidebar" id="bg-sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="bg-topbar"></header>
+    <div class="content">
+      <h1>BATL — the method</h1>
+      <p class="muted">BATL is Bryan Houk's research method, developed since 2023 and used on every run this platform records. This page is the explanation. The work itself is in the <a href="index.html">Feed</a>, the <a href="lab.html">Lab</a> and the <a href="physics.html">Physics</a> record.</p>
+
+      <div class="card">
+        <h3>The Frame Layer — label before you compute</h3>
+        <p>Every premise gets one label before anyone computes on it, and the label travels with the number wherever it goes:</p>
+        <table class="data">
+          <tr><th>Label</th><th>Meaning</th></tr>
+          <tr><td><span class="label label-ESTABLISHED">ESTABLISHED</span></td><td>Checked and holds up.</td></tr>
+          <tr><td><span class="label label-HYPOTHESIS">HYPOTHESIS</span></td><td>An idea we are testing.</td></tr>
+          <tr><td><span class="label label-UNRESOLVED">UNRESOLVED</span></td><td>Nobody knows yet.</td></tr>
+          <tr><td><span class="label label-MODELED">MODELED</span></td><td>Produced by a model or simulation, not a measurement.</td></tr>
+          <tr><td><span class="label label-MEASURED">MEASURED</span></td><td>Measured on real hardware or in the world — not simulated.</td></tr>
+          <tr><td><span class="label label-PROJECTION">PROJECTION</span></td><td>A stated target, presented as a projection.</td></tr>
+          <tr><td><span class="label label-MISS">MISS</span></td><td>A test with criteria declared in advance that did not meet them. Reported as a miss; the criteria were not moved.</td></tr>
+          <tr><td><span class="label label-DEMO">DEMO</span></td><td>Simulated content shown so the interface is real; not live data.</td></tr>
+        </table>
+        <p class="small muted">A fitted constant is labeled a fit. "Close to" is never written as "equal to."</p>
+      </div>
+
+      <div class="card">
+        <h3>True Rite — precision hygiene</h3>
+        <p>Standard mathematical precision discipline, enforced as a rule: never round intermediates, keep full precision to the last digit, and treat 0.99999 as different from 1 — because it is. Where two printings of one value differ by a single machine step, both printings are kept and the step is disclosed (the Lab's chain run shows one: a deviation of exactly 5.551115123125783e-17, 2^-54).</p>
+        <p>This rule has already caught a real error: the former canon beta was superseded in November 2026 when it was shown to be an artifact of computing at a pre-rounded angle. The correction, its arithmetic, and what it replaced are all on the <a href="physics.html">Physics</a> page.</p>
+      </div>
+
+      <div class="card">
+        <h3>Criteria before runs — and never moved after</h3>
+        <p>Every test declares its pass/fail criteria before it runs. A miss is printed as a miss, next to the passes, unadjusted. Two on this platform's record:</p>
+        <p>— The unfitted prediction test (2026-11-25): the locked ratio missed against Kepler and TESS data at up to 4.79 sigma. Verdict: <span class="verdict verdict-FAIL">MISS</span> — the prediction falsified as a universal, left on record exactly as locked.</p>
+        <p>— The first IBM hardware run (2026-11-17): of the predeclared criteria, EH1 criterion 3 <span class="verdict verdict-FAIL">FAIL</span>, Q5 gap <span class="verdict verdict-FAIL">FAIL</span>, joint separation <span class="verdict verdict-FAIL">FAIL</span>, T8 gap <span class="verdict verdict-PASS">PASS</span>. The FAILs are why a device-behavior report went to IBM — and IBM opened a case on it.</p>
+      </div>
+
+      <div class="card">
+        <h3>The refine loop</h3>
+        <p>Prompt, research, build a simulation, look at the numbers, research again, refine the simulation, check, research, refine, compare. Forks are run both ways — both branches of an ambiguous constant, each judged against its own value — and null tests are run on purpose: feed the method a known-bad input and confirm it catches it. The Lab runs all of these in your browser.</p>
+      </div>
+
+      <div class="card">
+        <h3>Cross-AI checking</h3>
+        <p>Outputs from other AIs are checked against held data before anything is adopted. Agreement is recorded; disagreement is recorded too, placed where it belongs — our error gets fixed, their error gets credited as caught. Consensus between AIs is never treated as proof; a conflict becomes an investigation item.</p>
+      </div>
+
+      <div class="card">
+        <h3>The Water Layer — corrections are adopted, not defended</h3>
+        <p>Nothing in the framework is carved in stone. When the work shows something needs correcting, the correction is demonstrated with its numbers, logged with what it replaces, and adopted. Discipline — the labels, the full precision, the null tests — is the hard part that does not soften. Form — rules, methods, designs — is the soft part that must.</p>
+      </div>
+
+      <div class="card">
+        <h3>Where to see it work</h3>
+        <p><a href="lab.html">Lab</a> — run the chain verification, the fork, the null test and the control re-run yourself.<br>
+        <a href="physics.html">Physics</a> — the canon chain, the sim verdicts, the hardware record, the open items.<br>
+        <a href="audit.html">Audit Log</a> — every run and filing this platform knows about, append-only.<br>
+        <a href="index.html">Feed</a> — the results as posts, newest first, misses included.</p>
+        <p class="small muted">BATL is Bryan Houk's method. This page describes it; it does not publish the full stack.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/core/store.js"></script>
+<script src="js/core/connectors.js"></script>
+<script src="js/core/app.js"></script>
+<script src="js/core/background.js"></script>
+</body>
+</html>

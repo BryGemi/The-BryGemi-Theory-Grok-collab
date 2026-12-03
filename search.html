@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search — BryGemi Platform</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body data-page="search" data-title="Search">
+<div class="shell">
+  <aside class="sidebar" id="bg-sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="bg-topbar"></header>
+    <div class="content">
+      <h1>Platform search</h1>
+      <p class="muted">Searching the platform itself for "<strong id="search-q"></strong>" — projects, premises, skills, feed cards, connectors and sections. To search the web instead, pick an external provider in <a href="settings.html">Settings</a> and use the sidebar search bar.</p>
+      <form id="search-form" class="row" style="margin-bottom:14px">
+        <input id="search-input" type="search" placeholder="Search the platform" style="flex:1" aria-label="Search the platform">
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div id="search-results"></div>
+    </div>
+  </div>
+</div>
+<script src="js/core/store.js"></script>
+<script src="js/core/connectors.js"></script>
+<script src="js/core/app.js"></script>
+<script src="js/core/background.js"></script>
+<script src="js/modules/search.js"></script>
+</body>
+</html>

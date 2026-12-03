@@ -1,0 +1,45 @@
+/* BryGemi Platform v4 — theme.css : brand tokens.
+ * Carried from the v3.1.3 design system (amber #F59E0B on dark) and extended
+ * with a light theme. The amber BryGemi dark theme is the default. */
+:root{
+  --amber:#F59E0B;
+  --amber-soft:#fbbf24;
+  --radius:16px;
+  --shadow:0 8px 30px rgba(0,0,0,.35);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;
+  --sidebar-w:264px;
+}
+html[data-theme="dark"]{
+  --bg:#0b0f14;
+  --bg2:#0d141d;
+  --panel:#121923;
+  --panel2:#182230;
+  --line:#2a3747;
+  --text:#eef3f8;
+  --muted:#9eacbb;
+  --amber-dim:rgba(245,158,11,.14);
+  --good:#62d99b;
+  --warn:#ffd166;
+  --bad:#ff7a7a;
+  --accent:#63d7ff;
+  --meas:#2dd4bf;
+  --chip:#1c2836;
+}
+html[data-theme="light"]{
+  --bg:#f4f1ea;
+  --bg2:#efe9dd;
+  --panel:#ffffff;
+  --panel2:#faf6ec;
+  --line:#d8cfba;
+  --text:#1d2733;
+  --muted:#5d6b7a;
+  --amber-dim:rgba(245,158,11,.18);
+  --good:#1c7c4d;
+  --warn:#9a6b00;
+  --bad:#b3352c;
+  --accent:#0b6fa4;
+  --meas:#0f766e;
+  --chip:#f1e8d2;
+  --shadow:0 8px 24px rgba(90,70,20,.12);
+}

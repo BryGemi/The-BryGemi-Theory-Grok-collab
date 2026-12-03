@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game — Alpha 295 — BryGemi Platform</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body data-page="game" data-title="Game — Alpha 295">
+<div class="shell">
+  <aside class="sidebar" id="bg-sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="bg-topbar"></header>
+    <div class="content">
+      <h1>Alpha 295 — the BryGemi card game</h1>
+      <p class="muted">What is real, what is a demo, and what is still design — labeled, per the platform rule.</p>
+
+      <div class="card">
+        <h3>The printed game <span class="label label-ESTABLISHED">ESTABLISHED</span></h3>
+        <p>The physical card game exists: a beta deck, a full-collection sheet, an ultra-rare deck sheet, and a Cartamundi print file are all on record. Every card's art is matched to its realm and concept. The ultra-rare expansion honors people in Bryan's circle under their printed card names — real names were removed from the cards at Bryan's direction (2026-10-17), and only the card names appear here.</p>
+      </div>
+
+      <h2>Ultra-rare sample hand</h2>
+      <div class="grid" id="game-hand"></div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>Demo draw table <span class="label label-DEMO">DEMO</span></h3>
+        <p>This draw table is a touchable demo, not the game: it draws a random card from the sample hand above and keeps your draw log in this browser. The full digital game's rules are still design — <span class="label label-UNRESOLVED">UNRESOLVED</span> — and nothing here pretends otherwise.</p>
+        <div class="row">
+          <button class="btn" id="game-draw" type="button">Draw a card</button>
+          <button class="btn btn-ghost" id="game-clear" type="button">Clear draw log</button>
+        </div>
+        <ul class="tight" id="game-drawn"></ul>
+      </div>
+
+      <div class="card">
+        <h3>Card-table backtester — audited and run <span class="label label-MODELED">MODELED</span></h3>
+        <p>The backtester (a separate tool that judges trading "hands" the way a dealer judges a table) was audited line-by-line on 2026-11-03: <strong>no lookahead and no train/test leakage found</strong> <span class="label label-ESTABLISHED">ESTABLISHED</span>. Dealer rule, declared in advance: PASS requires out-of-sample Sharpe greater than buy-and-hold's AND greater than 0.5, judged only on the last 30% of data.</p>
+        <table class="data">
+          <tr><th>Hand</th><th>OOS return</th><th>MaxDD</th><th>Sharpe</th><th>Dealer</th></tr>
+          <tr><td>Buy&amp;Hold</td><td>−23.8%</td><td>−53.1%</td><td>−0.14</td><td>—</td></tr>
+          <tr><td>Trend</td><td>−30.6%</td><td>−34.8%</td><td>−0.69</td><td><span class="verdict verdict-FAIL">FOLD</span></td></tr>
+          <tr><td>MeanRev</td><td>−1.8%</td><td>−37.7%</td><td>0.08</td><td><span class="verdict verdict-FAIL">FOLD</span></td></tr>
+          <tr><td>Breakout</td><td>+8.3%</td><td>−20.6%</td><td>0.33</td><td><span class="verdict verdict-FAIL">FOLD</span></td></tr>
+          <tr><td>Flux</td><td>−21.2%</td><td>−49.5%</td><td>−0.23</td><td><span class="verdict verdict-FAIL">FOLD</span></td></tr>
+        </table>
+        <p class="small muted">Run 2 — real BTC-USD data, 2020-11-04 → 2026-11-04, judged from 2025-01-15. Flux out-of-sample direction hit rate: 48.4% — below a coin flip on real data; on the synthetic self-test it was 50.8%, exactly what an honest tester must produce on noise. The tool is honest; the strategies, on this asset and window, are not. Nothing here is a trade signal.</p>
+      </div>
+
+      <div class="card">
+        <h3>Still design <span class="label label-UNRESOLVED">UNRESOLVED</span></h3>
+        <ul class="tight">
+          <li>The full digital playable version of Alpha 295 — rules, turns, win conditions in software.</li>
+          <li>Which AI built which card-game version — asked, unanswered in the record.</li>
+          <li>The Kickstarter prelaunch — drafted 2026-10-18, not launched.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/core/store.js"></script>
+<script src="js/core/connectors.js"></script>
+<script src="js/core/app.js"></script>
+<script src="js/core/background.js"></script>
+<script src="js/modules/game.js"></script>
+</body>
+</html>

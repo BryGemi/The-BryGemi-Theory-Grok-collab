@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics — BryGemi Platform</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body data-page="physics" data-title="Physics">
+<div class="shell">
+  <aside class="sidebar" id="bg-sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="bg-topbar"></header>
+    <div class="content">
+      <h1>Physics</h1>
+      <div id="physics-root">
+      <p class="muted">The physics workspace, seeded from the real record at summary level. Full detail lives in the workspace archive; what is here is what the record supports, labeled. This section has its own on/off toggle in <a href="settings.html">Settings</a>.</p>
+
+      <div class="card">
+        <h3>The BATL chain — canon <span class="label label-ESTABLISHED">ESTABLISHED</span></h3>
+        <table class="data">
+          <tr><th>Quantity</th><th>Value</th><th>Note</th></tr>
+          <tr><td>φ</td><td class="mono">12.7328° = 0.22222928299793399 rad</td><td>Event-local — never universal</td></tr>
+          <tr><td>|b|</td><td class="mono">3/√2 = 2.1213203435596424</td><td></td></tr>
+          <tr><td>α = −|b| cos φ</td><td class="mono">−2.0691539562440617</td><td>Verified 2026-11-03</td></tr>
+          <tr><td>β = −|b| sin φ</td><td class="mono">−0.46754882671176395</td><td>Amended 2026-11-17 (see below)</td></tr>
+          <tr><td>z, default branch |z| = 1/√2</td><td class="mono">0.6897179854146872 + 0.15584960890392133i</td><td>Canon default</td></tr>
+          <tr><td>Γ = 3|1 + z²|, default branch</td><td class="mono">4.401771504583332</td><td></td></tr>
+          <tr><td>Γ, 0.7 branch</td><td class="mono">4.373097361252157</td><td>Engineering-margin variant — state the branch, never mix silently</td></tr>
+          <tr><td>det(M) closure</td><td class="mono">~9e-15</td><td>Carried from the prior canon verification; not re-derived in the 2026-11-03 check</td></tr>
+        </table>
+        <p>Run the chain yourself in the <a href="lab.html">Lab</a> — it is the platform's first real in-platform computation.</p>
+      </div>
+
+      <div class="card">
+        <h3>Amendment record — 2026-11-17 <span class="label label-ESTABLISHED">ESTABLISHED</span></h3>
+        <p>Closed by Bryan's decision ("Close both as recommended", 2026-11-17 23:06 CST). <strong>β amended</strong> to −0.46754882671176395 at φ = 12.7328°; the former canon figure −0.4674 is superseded — it is β at the pre-rounded φ = 12.73° (β = −0.46744770821555616 there), a rounded-intermediate artifact, retained in the record as provenance only. <strong>|z| default set</strong> to the 1/√2 branch; the 0.7 branch retained as the engineering-margin variant. A post-amendment verification sim compared 841 fields: maximum deviation 0.0 — adopting the amended canon changes no held result.</p>
+        <p>The Water Layer rule governs corrections like these: a demonstrated correction is shown with its numbers, logged with what it replaces, and adopted. One standing machine-limit example: two printings of β at 12.73° differ by one machine step (2^-54); both are kept and retrieved together.</p>
+      </div>
+
+      <div class="card">
+        <h3>Simulation verdicts — criteria declared first, never moved <span class="label label-MODELED">MODELED</span></h3>
+        <ul class="tight">
+          <li>Q1–Q4 testbeds: <span class="verdict verdict-PASS">PASS</span> (Q3/Q4 control re-runs 2026-11-17 byte-exact against the originals).</li>
+          <li>EH1 criterion 3 (hold condition on hardware): <span class="verdict verdict-FAIL">FAIL</span> — combined Δp0 flipped sign against the sim; cause measured as asymmetric readout. After correction the remainder is +0.042327, still unexplained — <span class="label label-UNRESOLVED">UNRESOLVED</span> (gap G1).</li>
+          <li>Q5 corridor gap: <span class="verdict verdict-FAIL">FAIL</span> in the coupled pot; the corridor condition's photon-term mapping is <span class="label label-UNRESOLVED">UNRESOLVED</span> (gap G12).</li>
+          <li>T8 gap: <span class="verdict verdict-PASS">PASS</span>. Joint 5× separation: <span class="verdict verdict-FAIL">FAIL</span> (factor 4.296 against a bar of 5 — the bar stays, the FAIL stands).</li>
+          <li>KIG harmonizer: 82.5% against a 90% target — a <span class="verdict verdict-FAIL">MISS</span>, reported as a miss.</li>
+          <li>BATL-X on real NICER X-ray data: <span class="verdict verdict-FAIL">NEGATIVE</span> on both declared tests. A negative result, kept in the record as one.</li>
+          <li>Unfitted BATL prediction test (run 2026-11-25): <span class="verdict verdict-FAIL">MISS</span> — predicted ratio 1.3692460740355992 recomputes exactly (deviation 0.0) but does not appear in the measured systems: Kepler KIC 6116048 misses at ~3.9σ / ~2.8σ, TESS β Hydri at 4.79σ. The miss falsifies the number's universality, not the framework's home domain. SDO leg BLOCKED — no deposited displacement time-series. Full report in the workspace archive.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>First hardware run — 2026-11-17 <span class="label label-ESTABLISHED">ESTABLISHED</span></h3>
+        <p>12 sub-jobs, 471,040 executions, all Completed (ibm_kingston and ibm_fez, Heron r2). First measured concurrence: <span class="mono">0.8700964923995353</span>. The separable control showed a coherence floor of <span class="mono">0.0886471226907125</span> — a bias floor in the device, reported as found; its cause is under investigation (a CZ-tied frame error is a labeled <span class="label label-HYPOTHESIS">HYPOTHESIS</span>, not an identification). 149 of 600 allowance seconds consumed; 451 remain, on hold.</p>
+        <p>The device-behavior report was filed with IBM as case <strong>CS4593462</strong> (2026-11-18). IBM replied on 2026-11-19; Bryan's full answer, with the data package, was submitted and verified on 2026-11-27, and the case stands In Progress. A live usage check on 2026-12-02 showed 372 of the 600 allowance seconds remaining (6.272093 RU) — the allowance window trails 28 days and has no hard reset. Fourteen gaps (G1–G14) are registered behind the report; G11 (window mechanics) is closed, G13 is narrowed and G14 partially closed (2026-11-27), the rest stand as written.</p>
+      </div>
+
+      <div class="card">
+        <h3>Open items, in the open <span class="label label-UNRESOLVED">UNRESOLVED</span></h3>
+        <ul class="tight">
+          <li>The Δp0 remainder (+0.042327 after mitigation) is unidentified.</li>
+          <li>The control block's population leak is reproduced by no model yet; duration-aware relaxation is the standing candidate.</li>
+          <li>Bryan's original inertial stability equation is not in the files — lost to AI shorthand on another platform. The equation is custom-built per configuration; nothing here presents a reconstruction as his.</li>
+        </ul>
+      </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/core/store.js"></script>
+<script src="js/core/connectors.js"></script>
+<script src="js/core/app.js"></script>
+<script src="js/core/background.js"></script>
+<script src="js/modules/physics.js"></script>
+</body>
+</html>

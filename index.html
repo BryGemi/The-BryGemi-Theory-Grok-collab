@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BryGemi — Bryan Houk</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/front.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body data-page="front" data-title="BryGemi">
+<div class="front-page">
+  <header class="front-top">
+    <button class="icon-btn" id="front-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="front-drawer">☰</button>
+    <a class="front-logo" href="index.html" aria-label="BryGemi home">
+      <svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12.5" fill="none" stroke="#F59E0B" stroke-width="2.5"/><circle cx="17" cy="17" r="3.4" fill="#F59E0B"/><circle cx="26.8" cy="10.2" r="2.4" fill="#fbbf24"/></svg>
+      <span class="front-wordmark">BryGemi</span>
+    </a>
+    <form class="front-search" id="front-search-form" role="search">
+      <input type="search" id="front-search-input" placeholder="Search anything" aria-label="Search anything">
+      <button class="btn" type="submit">Search</button>
+    </form>
+    <nav class="front-icons" aria-label="Account">
+      <a class="icon-btn" href="profile.html" aria-label="Profile" title="Profile"><span class="avatar" id="front-avatar"></span></a>
+      <a class="icon-btn" href="settings.html" aria-label="Settings" title="Settings">⚙</a>
+    </nav>
+  </header>
+
+  <div class="drawer-overlay" id="front-overlay"></div>
+  <aside class="front-drawer" id="front-drawer" aria-label="Platform sections" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-brand">
+        <svg width="26" height="26" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12.5" fill="none" stroke="#F59E0B" stroke-width="2.5"/><circle cx="17" cy="17" r="3.4" fill="#F59E0B"/><circle cx="26.8" cy="10.2" r="2.4" fill="#fbbf24"/></svg>
+        <strong>BryGemi</strong>
+      </span>
+      <button class="icon-btn" id="front-drawer-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <h3>Work</h3>
+      <a href="projects.html"><span class="drawer-ico">🗂</span>Projects</a>
+      <a href="lab.html"><span class="drawer-ico">⚗</span>Lab</a>
+      <a href="batl.html"><span class="drawer-ico">◈</span>BATL</a>
+      <a href="physics.html"><span class="drawer-ico">◉</span>Physics</a>
+      <a href="game.html"><span class="drawer-ico">♞</span>Game — Alpha 295</a>
+      <h3>Platform</h3>
+      <a href="index.html"><span class="drawer-ico">⌂</span>Feed</a>
+      <a href="chat.html"><span class="drawer-ico">💬</span>Chat</a>
+      <a href="skills.html"><span class="drawer-ico">✦</span>Skills</a>
+      <a href="prompt.html"><span class="drawer-ico">✎</span>Prompt Lab</a>
+      <a href="connectors.html"><span class="drawer-ico">🔌</span>Connectors</a>
+      <h3>Account</h3>
+      <a href="profile.html"><span class="drawer-ico">👤</span>Profile</a>
+      <a href="investor.html"><span class="drawer-ico">◆</span>Investor</a>
+      <a href="audit.html"><span class="drawer-ico">☰</span>Audit Log</a>
+      <a href="settings.html"><span class="drawer-ico">⚙</span>Settings</a>
+    </nav>
+    <div class="drawer-foot">The work of Bryan Houk (@BryGemi), built with Muse.</div>
+  </aside>
+
+  <div class="front-wrap">
+    <section class="front-apps" aria-label="Apps">
+      <div class="app-tiles">
+        <a class="app-tile" href="projects.html"><span class="tile-ico">🗂</span><span class="tile-label">Projects</span></a>
+        <a class="app-tile" href="lab.html"><span class="tile-ico">⚗</span><span class="tile-label">Lab</span></a>
+        <a class="app-tile" href="batl.html"><span class="tile-ico">◈</span><span class="tile-label">BATL</span></a>
+        <a class="app-tile" href="physics.html"><span class="tile-ico">◉</span><span class="tile-label">Physics</span></a>
+        <a class="app-tile" href="game.html" aria-label="Game — Alpha 295"><span class="tile-ico">♞</span><span class="tile-label">Alpha 295</span></a>
+        <a class="app-tile" href="index.html"><span class="tile-ico">⌂</span><span class="tile-label">Feed</span></a>
+        <a class="app-tile" href="chat.html"><span class="tile-ico">💬</span><span class="tile-label">Chat</span></a>
+        <a class="app-tile" href="skills.html"><span class="tile-ico">✦</span><span class="tile-label">Skills</span></a>
+        <a class="app-tile" href="prompt.html"><span class="tile-ico">✎</span><span class="tile-label">Prompt Lab</span></a>
+        <a class="app-tile" href="connectors.html"><span class="tile-ico">🔌</span><span class="tile-label">Connectors</span></a>
+        <a class="app-tile" href="profile.html"><span class="tile-ico">👤</span><span class="tile-label">Profile</span></a>
+        <a class="app-tile" href="investor.html"><span class="tile-ico">◆</span><span class="tile-label">Investor</span></a>
+        <a class="app-tile" href="audit.html"><span class="tile-ico">☰</span><span class="tile-label">Audit Log</span></a>
+        <a class="app-tile" href="settings.html"><span class="tile-ico">⚙</span><span class="tile-label">Settings</span></a>
+      </div>
+    </section>
+
+    <section class="jumpback" id="jumpback" aria-label="Jump back in"></section>
+
+    <main class="feed-col">
+      <div class="feed-head">
+        <h2>Feed</h2>
+        <div class="feed-filters">
+          <select id="feed-project" aria-label="Filter by project"></select>
+          <select id="feed-label" aria-label="Filter by label"></select>
+        </div>
+      </div>
+      <div id="feed-list"></div>
+    </main>
+  </div>
+
+  <footer class="front-foot">
+    BryGemi — the work of <strong>Bryan Houk</strong> (@BryGemi), built with Muse.
+    Every post labeled; every claim traceable to its audit reference. · <a href="audit.html">Audit Log</a>
+  </footer>
+</div>
+<script src="js/core/store.js"></script>
+<script src="js/core/connectors.js"></script>
+<script src="js/core/app.js"></script>
+<script src="js/core/background.js"></script>
+<script src="js/modules/front.js"></script>
+</body>
+</html>
