@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-26",
+  "label": "LIVE_MEKO_TRACE_SYNTHETIC_RECORD",
+  "gate": "CONCLUDE",
+  "reason": "Source attached (Meko live verification record), ESTABLISHED, fresh, no live conflict.",
+  "meko": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"status\": \"accepted\",\n  \"message_id\": \"c0a60af209f1c15a2d1055bf595128ae\",\n  \"conversation_id\": \"1d40e7c60eedec9ba90506a8d1e6b439\"\n}"
+      }
+    ],
+    "isError": false
+  }
+}

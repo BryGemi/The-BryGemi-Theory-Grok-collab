@@ -1,0 +1,55 @@
+{
+  "label": "SYNTHETIC_WORKING_MEMORY_GAUGE_NOT_LIVE_EMAIL_OR_BACKGROUND",
+  "date": "2026-12-26",
+  "thresholds_predeclared": {
+    "gate_accuracy": 1.0,
+    "provenance_coverage_concluded": 1.0,
+    "conflict_held": 1.0,
+    "stale_held": 1.0,
+    "unknown_abstained": 1.0
+  },
+  "gate_accuracy": 1.0,
+  "cases": [
+    {
+      "subject": "submission deadline",
+      "want": "VERIFY",
+      "gate": "VERIFY",
+      "reason": "Live conflict on record: {'jan 17, 2027 11:30 am ct': ['s1'], 'jan 17, 2027 11:59 pm pt': ['s2']}. Disagreement preserved."
+    },
+    {
+      "subject": "meko recall",
+      "want": "CONCLUDE",
+      "gate": "CONCLUDE",
+      "reason": "Source attached (Meko live verification record), ESTABLISHED, fresh, no live conflict."
+    },
+    {
+      "subject": "gate procedure",
+      "want": "CONCLUDE",
+      "gate": "CONCLUDE",
+      "reason": "Source attached (Wiser entry README), ESTABLISHED, fresh, no live conflict."
+    },
+    {
+      "subject": "old price",
+      "want": "VERIFY",
+      "gate": "VERIFY",
+      "reason": "Stale memory (400.0d > TTL). Refresh source first."
+    },
+    {
+      "subject": "win chance",
+      "want": "VERIFY",
+      "gate": "VERIFY",
+      "reason": "Label UNRESOLVED: fit is not derivation."
+    },
+    {
+      "subject": "nonexistent subject",
+      "want": "ABSTAIN",
+      "gate": "ABSTAIN",
+      "reason": "No sourced memory. Check background/email route or abstain; do not invent."
+    }
+  ],
+  "provenance_coverage_concluded": 1.0,
+  "conflict_held": 1.0,
+  "stale_held": 1.0,
+  "unknown_abstained": 1.0,
+  "pass": true
+}

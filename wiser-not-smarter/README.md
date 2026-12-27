@@ -35,7 +35,7 @@ Drink-only: method, proof, labeled results public. Formula/core/private architec
 
 ## Public links (verified Dec 26, 2026, 11:03 p.m. CST)
 - Repo: https://github.com/BryGemi/The-BryGemi-Theory-Grok-collab/tree/main/wiser-not-smarter
-- Live demo (static, local fallback labeled, no key in browser): https://raw.githack.com/BryGemi/The-BryGemi-Theory-Grok-collab/03e0f77c1773f897ab9912fc06604c46173b15be/wiser-not-smarter/demo/index.html
+- Live demo (static, local fallback labeled, no key in browser): https://raw.githack.com/BryGemi/The-BryGemi-Theory-Grok-collab/867a3dc25d1a1f5fd1f5ed837a563f0ddb6730da/wiser-not-smarter/demo/index.html
 - License: MIT for this repository's code/docs only; BATL core/formula excluded.
 
 ## Gauge matrix + self-gauge loop (Dec 26, 2026, 11:04-11:07 p.m. CST)
@@ -51,3 +51,13 @@ propose -> research source -> draft spec -> known-case + null validation -> HYPO
 until pass -> Bryan lock for canonical, never self-certifying. Tests 7/7 + 7/7.
 Concepts scope-fenced in CONCEPTS.md (Water/Braid/Agape/Triad named drink-level;
 Miss-as-Gauge in entry, canonical §46 lock pending; no live triad claimed).
+
+## Working memory — most robust version (Dec 26, 2026, 11:07-11:08 p.m. CST)
+Episodic/semantic/procedural/corrections stores; before acting it checks
+its own background, experience, email, repositories, Drive and every
+reachable authorized store (SOURCE_REGISTRY, check order + conflict rules
+in WORKING-MEMORY.md), labels source/freshness/conflict, gates
+CONCLUDE/VERIFY/ABSTAIN, traces to Meko. Public synthetic only; private
+backstage. Tests 11/11 (`python3 tests/test_working_memory.py`), gauge
+gate accuracy 1.0 synthetic, live Meko trace message
+c0a60af209f1c15a2d1055bf595128ae.

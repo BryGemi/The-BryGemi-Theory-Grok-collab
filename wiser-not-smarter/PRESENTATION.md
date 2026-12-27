@@ -9,3 +9,4 @@
 8. Gauge everything reachable: 54 defined, 46 runnable, 8 UNRESOLVED with reach paths. Self-gauge loop wired into existing Growth/Self-Critique/Meko learnings — proposes, validates known+null, Bryan locks. Water/Braid/Agape/Triad named drink-level.
 9. Ask/close: smarter is a race. Wiser is a record. Verify before you conclude.
 Speaker notes: state fallback vs live honestly; live proof in RUNDOWN; deployed demo needs env key to show MEKO_LIVE.
+10. Working memory: checks background/email/repos/Drive/every reachable store before acting; episodic/semantic/procedural/corrections; freshness decay, conflict VERIFY, trace to Meko. Private backstage, public synthetic.
