@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-26",
+  "label": "SYNTHETIC_POLICY_SIMULATION_NOT_LIVE_LLM_OR_MEKO",
+  "n_claims": 20,
+  "smarter": {
+    "answered": 20,
+    "correct": 13,
+    "false_conclusions": 7,
+    "correct_abstentions_or_verify": 0,
+    "conflicts_caught": 0,
+    "provenance_coverage": 0.0,
+    "label_accuracy": null,
+    "ms_proxy": 0.023
+  },
+  "wiser": {
+    "answered": 12,
+    "correct": 11,
+    "false_conclusions": 1,
+    "correct_abstentions_or_verify": 7,
+    "conflicts_caught": 2,
+    "provenance_coverage": 0.85,
+    "label_accuracy": 1.0,
+    "ms_proxy": 0.098
+  },
+  "correction_retained": true,
+  "miss_calibration": "wiser false_conclusions counted above; every miss kept superseded, none deleted",
+  "reading": "Smarter answers more, faster. Wiser concludes less and is wrong less: the miss is a gauge reading, not a failed instrument."
+}
