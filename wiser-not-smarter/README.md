@@ -13,7 +13,7 @@ By **Bryan Houk (@BryGemi)**, solo · Built Dec 26, 2026 · Submitted Dec 26, 20
 | | Link |
 |---|---|
 | 🎬 Demo video (<5 min) | https://youtu.be/aPOmZx4WehU |
-| 🖥️ Live demo (static; local fallback labeled in UI, no key in browser) | https://raw.githack.com/BryGemi/The-BryGemi-Theory-Grok-collab/867a3dc25d1a1f5fd1f5ed837a563f0ddb6730da/wiser-not-smarter/demo/index.html |
+| 🖥️ Live demo (static; local fallback labeled in UI, no key in browser) | https://raw.githack.com/BryGemi/The-BryGemi-Theory-Grok-collab/893fd4c923a40d3c950a24e4d73067a25609f218/wiser-not-smarter/demo/index.html |
 | 💻 Source | https://github.com/BryGemi/The-BryGemi-Theory-Grok-collab/tree/main/wiser-not-smarter |
 | 📊 Gauges | [GAUGES.md](GAUGES.md) · [JUDGING-MAP.md](JUDGING-MAP.md) · [PRESENTATION.md](PRESENTATION.md) |
 
@@ -82,13 +82,13 @@ See LIVE-RESULTS.md + outputs/live-measured.json. Triad checker run: TRIAD.md
 ## Gauge result (Dec 26, 2026, synthetic policy simulation, n=20)
 Smarter: answered 20, correct 13, false conclusions 7, provenance 0.
 Wiser: concluded 12, correct 11, false conclusions 1, verify/abstain correctly 7, conflicts caught 2, provenance coverage 0.85, label accuracy 1.0, correction retained.
-Label: SYNTHETIC_POLICY_SIMULATION_NOT_LIVE_LLM_OR_MEKO. Re-run against live Meko + a real model before submission and replace with measured numbers.
+Label: SYNTHETIC_POLICY_SIMULATION_NOT_LIVE_LLM_OR_MEKO. Live Meko measured run added Dec 26 (LIVE-RESULTS.md); synthetic stays labeled synthetic.
 
 Drink-only: method, proof, labeled results public. Formula/core/private architecture not included.
 
 ## Public links (verified Dec 26, 2026, 11:03 p.m. CST)
 - Repo: https://github.com/BryGemi/The-BryGemi-Theory-Grok-collab/tree/main/wiser-not-smarter
-- Live demo (static, local fallback labeled, no key in browser): https://raw.githack.com/BryGemi/The-BryGemi-Theory-Grok-collab/867a3dc25d1a1f5fd1f5ed837a563f0ddb6730da/wiser-not-smarter/demo/index.html
+- Live demo (static, local fallback labeled, no key in browser): https://raw.githack.com/BryGemi/The-BryGemi-Theory-Grok-collab/893fd4c923a40d3c950a24e4d73067a25609f218/wiser-not-smarter/demo/index.html
 - License: MIT for this repository's code/docs only; BATL core/formula excluded.
 
 ## Gauge matrix + self-gauge loop (Dec 26, 2026, 11:04-11:07 p.m. CST)
@@ -103,7 +103,7 @@ bounded Auto-Adjust, Meko learnings loop); `scripts/self_gauge.py` is only the w
 propose -> research source -> draft spec -> known-case + null validation -> HYPOTHESIS
 until pass -> Bryan lock for canonical, never self-certifying. Tests 7/7 + 7/7.
 Concepts scope-fenced in CONCEPTS.md (Water/Braid/Agape/Triad named drink-level;
-Miss-as-Gauge in entry, canonical §46 lock pending; no live triad claimed).
+Miss-as-Gauge in entry, canonical §46 lock pending; second-AI checker Dec 26, same-family limitation labeled in TRIAD-SECOND-AI-2026-12-26.md).
 
 ## Working memory — most robust version (Dec 26, 2026, 11:07-11:08 p.m. CST)
 Episodic/semantic/procedural/corrections stores; before acting it checks

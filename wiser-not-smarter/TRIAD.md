@@ -49,3 +49,8 @@ No true second model was reachable free without credentials/payment/account crea
 The synthetic G45–G48 simulation said the seats work. This run puts an independent rule-based checker (gap labeled above — not a model) in the checker chair on the same 40 cases and keeps every disagreement on the record. Where the checker dissents, the final gate holds — that hold, with both verdicts named, is the Triad doing its job. Anything this run could not reach is labeled a gap above, with G40 (3+ model agreement) still UNRESOLVED in GAUGES.md.
 
 Not published; no HackerEarth submission text was changed by this run. The submitted entry's 'no live triad claimed' line describes the submitted version; whether to update it before the Jan 17, 2027 deadline is Bryan's call.
+
+## Second-AI checker seat — Dec 26, 2026, 11:47 p.m. CST
+Independent Muse-family checker (not cross-vendor, limitation labeled):
+9 agreements, 3 disagreements caught/preserved/fixed, 0 false conclusions passed.
+Full record: TRIAD-SECOND-AI-2026-12-26.md

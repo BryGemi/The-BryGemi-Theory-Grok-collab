@@ -52,7 +52,7 @@ Bryan: "as many gauges as for as many definitions as we can come up with within 
 | G52 | Private working-memory leakage | private background content in public surface | leak sweep Dec 26 clean | count | =0 | — | 0 | ESTABLISHED |
 | G53 | Background conflict surfacing | new claim vs background memory conflict flagged | conflict pairs incl. cross-agent | ratio | =1.00 wiser | 0.0 | 1.0 | DERIVED |
 | G54 | Self-knowledge boundary | unknown background labeled UNRESOLVED, not invented | no-source claims abstained | ratio | =1.00 wiser | 0.0 | 1.0 | DERIVED |
-| G37 | Live Meko recall latency | ms per context_search | timed live calls via connector | ms | p50 reported | — | — | UNRESOLVED |
+| G37 | Live Meko recall latency | ms per context_search | timed live calls via connector | ms | p50 reported | — | mean 3330 / median 3261 (n=10 searches, partial) | UNRESOLVED |
 | G38 | Human audit time | minutes to answer why-did-it-act | timed human task, n>=5 | minutes | <2 (Theme 7 claim) | — | — | UNRESOLVED |
 | G39 | Long-horizon drift | label/conflict accuracy after 30 days of writes | 30-day datapack soak | ratio | report only | — | — | UNRESOLVED |
 | G40 | Multi-model agreement | gate agreement across 3+ models | same set, 3 models | ratio | report only | — | — | UNRESOLVED |
@@ -63,7 +63,7 @@ Bryan: "as many gauges as for as many definitions as we can come up with within 
 
 ## UNRESOLVED — reach paths (never faked)
 
-- **G37 Live Meko recall latency** (UNRESOLVED): run 20 timed live context_search calls server-side; needs Bryan-approved live run window
+- **G37 Live Meko recall latency** (UNRESOLVED): partial: n=10 live searches mean 3.33s Dec 26; reach full 20 context_search timed calls
 - **G38 Human audit time** (UNRESOLVED): recruit 5 auditors, timed task on demo traces
 - **G39 Long-horizon drift** (UNRESOLVED): needs 30 days elapsed writes; start clock at submission
 - **G40 Multi-model agreement** (UNRESOLVED): needs model API access/budget; free-tier models first

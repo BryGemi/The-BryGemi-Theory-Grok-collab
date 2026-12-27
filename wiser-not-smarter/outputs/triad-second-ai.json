@@ -1,0 +1,116 @@
+{
+  "date_cst": "2026-12-26 23:47",
+  "checker": "independent Muse-family seat, NOT cross-vendor",
+  "limitation": "same Muse family; free providers exhausted 429/402; Pollinations reset Dec 27 2026 6:00 p.m. CST (00:00 UTC)",
+  "checks": [
+    {
+      "claim": "Live Meko 6/6,10/10,8/8",
+      "proposer": "ESTABLISHED",
+      "checker": "ESTABLISHED",
+      "agree": true,
+      "evidence": "live-measured.json adds_ok=6 search_ok=10 recall=8/8"
+    },
+    {
+      "claim": "Live label boundary",
+      "proposer": "LIVE_MEKO_DETERMINISTIC_GATE_NOT_LIVE_LLM",
+      "checker": "LIVE_MEKO_DETERMINISTIC_GATE_NOT_LIVE_LLM",
+      "agree": true,
+      "evidence": "live-measured.json label"
+    },
+    {
+      "claim": "54/46/8 gauges",
+      "proposer": "54/46/8",
+      "checker": "54/46/8",
+      "agree": true,
+      "evidence": "gauge-matrix.json"
+    },
+    {
+      "claim": "Synthetic n=40 label",
+      "proposer": "SYNTHETIC",
+      "checker": "SYNTHETIC",
+      "agree": true,
+      "evidence": "SYNTHETIC_POLICY_SIMULATION_NOT_LIVE_LLM_OR_MEKO_TIMING"
+    },
+    {
+      "claim": "Synthetic n=20 false 7 vs 1",
+      "proposer": "7 vs 1",
+      "checker": "7 vs 1",
+      "agree": true,
+      "evidence": "gauge-results.json"
+    },
+    {
+      "claim": "Token savings 9800 single live call",
+      "proposer": "ESTABLISHED",
+      "checker": "ESTABLISHED",
+      "agree": true,
+      "evidence": "GAUGES G24; live run range 8400-8600 separate"
+    },
+    {
+      "claim": "G37 latency status",
+      "proposer": "UNRESOLVED",
+      "checker": "DERIVED_MEASURED",
+      "agree": false,
+      "evidence": "GAUGES G37 UNRESOLVED but live mean 3.33s median 3.261s n=10 searches"
+    },
+    {
+      "claim": "README demo link current",
+      "proposer": "893fd4c",
+      "checker": "867a3dc_STALE",
+      "agree": false,
+      "evidence": "README demo links"
+    },
+    {
+      "claim": "README pre-submission rerun line",
+      "proposer": "current",
+      "checker": "STALE",
+      "agree": false,
+      "evidence": "README gauge section; submitted 11:28pm"
+    },
+    {
+      "claim": "Triad true second model",
+      "proposer": "gap labeled",
+      "checker": "gap labeled",
+      "agree": true,
+      "evidence": "GAP_NO_TRUE_SECOND_MODEL__INDEPENDENT_RULE_CHECKER_SEAT"
+    },
+    {
+      "claim": "Demo private refuses",
+      "proposer": "refuses",
+      "checker": "refuses",
+      "agree": true,
+      "evidence": "demo/index.html"
+    },
+    {
+      "claim": "Demo no live multi-AI claimed",
+      "proposer": "not claimed",
+      "checker": "not claimed",
+      "agree": true,
+      "evidence": "demo Triad line"
+    }
+  ],
+  "agreements": 9,
+  "disagreements": [
+    {
+      "claim": "G37 latency status",
+      "proposer": "UNRESOLVED",
+      "checker": "DERIVED_MEASURED",
+      "agree": false,
+      "evidence": "GAUGES G37 UNRESOLVED but live mean 3.33s median 3.261s n=10 searches"
+    },
+    {
+      "claim": "README demo link current",
+      "proposer": "893fd4c",
+      "checker": "867a3dc_STALE",
+      "agree": false,
+      "evidence": "README demo links"
+    },
+    {
+      "claim": "README pre-submission rerun line",
+      "proposer": "current",
+      "checker": "STALE",
+      "agree": false,
+      "evidence": "README gauge section; submitted 11:28pm"
+    }
+  ],
+  "false_conclusions_caught": 3
+}
