@@ -32,3 +32,8 @@ Wiser: concluded 12, correct 11, false conclusions 1, verify/abstain correctly 7
 Label: SYNTHETIC_POLICY_SIMULATION_NOT_LIVE_LLM_OR_MEKO. Re-run against live Meko + a real model before submission and replace with measured numbers.
 
 Drink-only: method, proof, labeled results public. Formula/core/private architecture not included.
+
+## Public links (verified Dec 26, 2026, 11:03 p.m. CST)
+- Repo: https://github.com/BryGemi/The-BryGemi-Theory-Grok-collab/tree/main/wiser-not-smarter
+- Live demo (static, local fallback labeled, no key in browser): https://raw.githack.com/BryGemi/The-BryGemi-Theory-Grok-collab/03e0f77c1773f897ab9912fc06604c46173b15be/wiser-not-smarter/demo/index.html
+- License: MIT for this repository's code/docs only; BATL core/formula excluded.
