@@ -2,7 +2,7 @@
 
 Bryan: "as many gauges as for as many definitions as we can come up with within the system"; "anything mapped that we can reach research and define map it and gauge it if possible."
 
-**48 gauges defined · 40 runnable/verified · 8 UNRESOLVED with reach path.** Synthetic policy simulation n=40 claims, same memory, two policies. Thresholds declared before run in `scripts/gauge_matrix.py`. Label: SYNTHETIC_POLICY_SIMULATION_NOT_LIVE_LLM_OR_MEKO_TIMING. Live Meko facts (G24) labeled ESTABLISHED from Dec 26, 2026 verification.
+**54 gauges defined · 46 runnable/verified · 8 UNRESOLVED with reach path.** Synthetic policy simulation n=40 claims, same memory, two policies. Thresholds declared before run in `scripts/gauge_matrix.py`. Label: SYNTHETIC_POLICY_SIMULATION_NOT_LIVE_LLM_OR_MEKO_TIMING. Live Meko facts (G24) labeled ESTABLISHED from Dec 26, 2026 verification.
 
 | ID | Definition | Measurand | Instrument | Unit | Threshold (pre-run) | Smarter | Wiser | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -46,6 +46,12 @@ Bryan: "as many gauges as for as many definitions as we can come up with within 
 | G46 | Triad disagreement preserved | disagreements kept on record, not averaged away | conflict record audit | ratio | =1.00 wiser | 0.0 | 1.0 | ESTABLISHED |
 | G47 | Triad accountability trace | decisions naming proposer+checker+reason | trace field audit | ratio | =1.00 wiser | 0.0 | 1.0 | DERIVED |
 | G48 | Triad agreement quality | checker gate aligns with truth on conclusions | gate vs truth | ratio | report only | — | 1.0 | HYPOTHESIS |
+| G49 | Working-memory background recall | claims recalled with agent+source background intact | synthetic record audit (public only; private email backstage, never in demo) | ratio | =1.00 wiser | 0.0 | 1.0 | DERIVED |
+| G50 | Experience update from correction | corrections change future gate behavior | correction sim + supersede filter | ratio | =1.00 | 0.0 | 1.0 | DERIVED |
+| G51 | Email-derived claim provenance | email-sourced claims carry sender/date/thread (synthetic) | synthetic email-claim fixture, no private mail | ratio | =1.00 wiser | 0.0 | 1.0 | HYPOTHESIS |
+| G52 | Private working-memory leakage | private background content in public surface | leak sweep Dec 26 clean | count | =0 | — | 0 | ESTABLISHED |
+| G53 | Background conflict surfacing | new claim vs background memory conflict flagged | conflict pairs incl. cross-agent | ratio | =1.00 wiser | 0.0 | 1.0 | DERIVED |
+| G54 | Self-knowledge boundary | unknown background labeled UNRESOLVED, not invented | no-source claims abstained | ratio | =1.00 wiser | 0.0 | 1.0 | DERIVED |
 | G37 | Live Meko recall latency | ms per context_search | timed live calls via connector | ms | p50 reported | — | — | UNRESOLVED |
 | G38 | Human audit time | minutes to answer why-did-it-act | timed human task, n>=5 | minutes | <2 (Theme 7 claim) | — | — | UNRESOLVED |
 | G39 | Long-horizon drift | label/conflict accuracy after 30 days of writes | 30-day datapack soak | ratio | report only | — | — | UNRESOLVED |

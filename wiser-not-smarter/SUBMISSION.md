@@ -11,5 +11,5 @@ Internal deadline: Sun Jan 17, 2027, 11:30 a.m. CST (stricter of conflicting dis
 - Live demo link: https://raw.githack.com/BryGemi/The-BryGemi-Theory-Grok-collab/03e0f77c1773f897ab9912fc06604c46173b15be/wiser-not-smarter/demo/index.html (verified public Dec 26, 2026, 11:03 p.m. CST; static local fallback labeled, Meko live-verified server-side)
 - GitHub repo: https://github.com/BryGemi/The-BryGemi-Theory-Grok-collab/tree/main/wiser-not-smarter (commit 03e0f77c1773f897ab9912fc06604c46173b15be; dedicated repo creation blocked by GitHub App 403, published in existing public repo subfolder)
 - Setup instructions: README.md
-- Results: gauge synthetic n=20 + gauge matrix 48 defined/40 runnable/8 UNRESOLVED (n=40) labeled in GAUGES.md/README/outputs; self-gauge loop validated, Bryan-lock gated; replace synthetic with live measured run pre-submit where reachable.
+- Results: gauge synthetic n=20 + gauge matrix 54 defined/46 runnable/8 UNRESOLVED (n=40) labeled in GAUGES.md/README/outputs; self-gauge loop validated, Bryan-lock gated; replace synthetic with live measured run pre-submit where reachable.
 Blockers needing Bryan tap: video record/upload, exact-text submit approval. Registered Dec 26, 2026; GitHub+demo published Dec 26, 2026.

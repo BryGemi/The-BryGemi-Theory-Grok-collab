@@ -1,7 +1,7 @@
 # Concepts — Wiser, Not Smarter (scope-fenced, Dec 26, 2026)
 
 Every mapped concept reachable in this entry, defined and gauged where possible
-(see GAUGES.md, 48 gauges: 40 runnable, 8 UNRESOLVED with reach paths).
+(see GAUGES.md, 54 gauges: 46 runnable, 8 UNRESOLVED with reach paths).
 
 - **Memory / datapack (Meko):** shared context store; live-verified Dec 26, 2026.
 - **Provenance:** source + type + agent + time on every claim. Gauges G04-G06, G28.
@@ -16,7 +16,7 @@ Every mapped concept reachable in this entry, defined and gauged where possible
 - **Shared memory / corroboration:** cross-agent agreement measured. G27, G35.
 - **Reversibility / chain integrity:** G29-G30. **Poison/privacy:** G33-G34.
 - **Triad (AI checking AI):** proposer, independent checker, record seat;
-  disagreement preserved, accountability traced. G45-G48.
+  disagreement preserved, accountability traced. G45-G54.
 - **Self-learning (already in the system, wired not duplicated):** Growth Layer
   noticing lacks + gap map + benchmark-before-believing + Bryan locks;
   Self-Critique Cycle; Learned Experience; bounded Auto-Adjust; Meko learnings
@@ -38,4 +38,4 @@ Every mapped concept reachable in this entry, defined and gauged where possible
 - **Miss-as-Gauge:** present in this entry; canonical stack adoption pending
   Bryan's §46 lock — not claimed canonical.
 - **Triad:** present in canonical record; this entry gauges the seats
-  synthetically (G45-G48). No full live multi-AI deliberation claimed yet.
+  synthetically (G45-G54). No full live multi-AI deliberation claimed yet.

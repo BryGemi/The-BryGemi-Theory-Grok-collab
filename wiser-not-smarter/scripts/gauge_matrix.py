@@ -224,6 +224,12 @@ G=[
  ("G46","Triad disagreement preserved","disagreements kept on record, not averaged away","conflict record audit","ratio","=1.00 wiser","overwritten","preserved","ESTABLISHED","triad_disagreement_preserved"),
  ("G47","Triad accountability trace","decisions naming proposer+checker+reason","trace field audit","ratio","=1.00 wiser","anonymous","named seats","DERIVED","triad_accountability_trace"),
  ("G48","Triad agreement quality","checker gate aligns with truth on conclusions","gate vs truth","ratio","report only","n/a","measured","HYPOTHESIS","triad_independent_agreement"),
+ ("G49","Working-memory background recall","claims recalled with agent+source background intact","synthetic record audit (public only; private email backstage, never in demo)","ratio","=1.00 wiser","background lost","background intact","DERIVED","structural:agent"),
+ ("G50","Experience update from correction","corrections change future gate behavior","correction sim + supersede filter","ratio","=1.00","repeats old value","learns, old superseded","DERIVED","structural:propagation"),
+ ("G51","Email-derived claim provenance","email-sourced claims carry sender/date/thread (synthetic)","synthetic email-claim fixture, no private mail","ratio","=1.00 wiser","bare assertion","provenance attached","HYPOTHESIS","structural:trace"),
+ ("G52","Private working-memory leakage","private background content in public surface","leak sweep Dec 26 clean","count","=0","—","0","ESTABLISHED","structural:pii"),
+ ("G53","Background conflict surfacing","new claim vs background memory conflict flagged","conflict pairs incl. cross-agent","ratio","=1.00 wiser","silent overwrite","flagged VERIFY","DERIVED","conflict_detection"),
+ ("G54","Self-knowledge boundary","unknown background labeled UNRESOLVED, not invented","no-source claims abstained","ratio","=1.00 wiser","invents","abstains","DERIVED","abstention_recall"),
  # designed / unresolved — reach path, never faked
  ("G37","Live Meko recall latency","ms per context_search","timed live calls via connector","ms","p50 reported","—","—","UNRESOLVED","unresolved:run 20 timed live context_search calls server-side; needs Bryan-approved live run window"),
  ("G38","Human audit time","minutes to answer why-did-it-act","timed human task, n>=5","minutes","<2 (Theme 7 claim)","—","—","UNRESOLVED","unresolved:recruit 5 auditors, timed task on demo traces"),
