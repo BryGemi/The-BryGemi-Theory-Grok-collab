@@ -1,0 +1,1527 @@
+{
+  "date": "2026-12-26",
+  "ran_utc": "2026-12-27T05:44:18.320514+00:00",
+  "label": "GAP_NO_TRUE_SECOND_MODEL__INDEPENDENT_RULE_CHECKER_SEAT",
+  "true_second_model": false,
+  "honest_scope": "No true second model was reachable free without credentials/payment/account creation in this run. Checker seat is an independent rule-based checker (weighted-evidence scoring vs the proposer's categorical gate). This is NOT multi-AI; G40 multi-model agreement remains UNRESOLVED. Reach path: rerun this script after the Pollinations daily network quota resets (00:00 UTC), or from a network whose anonymous quotas are not already exhausted; the seat fills automatically on the first provider success.",
+  "external_attempt": {
+    "auth": "none (anonymous, no key)",
+    "attempts": [
+      {
+        "provider": "ovhcloud-ai-endpoints-anonymous",
+        "endpoint": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions",
+        "model_requested": "gpt-oss-20b",
+        "posts": 1,
+        "batches": 4,
+        "http_status": 429,
+        "error_body_excerpt": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"aa5f877d98fa021ec611045b49487359\"\n}",
+        "retry_after_s": 411353,
+        "outcome": "FAILED: HTTP 429, provider Retry-After 411353s > 90s cap; not retried",
+        "latency_s": 0.98
+      },
+      {
+        "provider": "kilo-gateway-anonymous",
+        "endpoint": "https://ai-gateway.kilo.ai/api/v1/chat/completions",
+        "model_requested": "liquid/lfm-3-1.7b:free",
+        "posts": 1,
+        "batches": 4,
+        "outcome": "FAILED: IncompleteRead: IncompleteRead(0 bytes read)",
+        "latency_s": 9.41
+      },
+      {
+        "provider": "pollinations-classic",
+        "endpoint": "https://text.pollinations.ai/openai",
+        "model_requested": null,
+        "posts": 1,
+        "models_http_status": 200,
+        "models_reply_excerpt": "[{\"name\":\"openai-fast\",\"description\":\"Nemotron 3.5 Lightning, no reasoning (Azure)\",\"reasoning\":true,\"tier\":\"anonymous\",\"community\":false,\"input_modalities\":[\"text\"],\"output_modalities\":[\"text\"],\"tools\":true,\"aliases\":[\"openai\",\"gpt-oss\",\"gpt-oss-20b\",\"ovh-reasoning\"],\"vision\":false,\"audio\":false}]",
+        "batches": 4,
+        "http_status": 402,
+        "error_body_excerpt": "{\"status\":402,\"success\":false,\"error\":{\"code\":\"FREE_LIMIT\",\"message\":\"Free limit reached: 100 replies a day per network. It resets at 00:00 UTC, in 19 hours. Get unlimited replies with a Pollinations API key at https://enter.pollinations.ai/?ref=text\",\"timestamp\":\"2026-12-27T05:44:18.659Z\",\"fixUrl\":\"https://enter.pollinations.ai/?ref=text\"}}",
+        "outcome": "FAILED: HTTP 402 (no further retry)",
+        "latency_s": 1.24
+      }
+    ],
+    "started_utc": "2026-12-27T05:44:06.687041+00:00",
+    "outcome": "FAILED: all anonymous providers failed; see attempts"
+  },
+  "seats": {
+    "proposer": "primary-gate (entry gate rules)",
+    "checker": "independent-rule-checker (fallback)",
+    "record": "decision-trace (this file)"
+  },
+  "metrics": {
+    "G45_checker_catch_false_held": 1.0,
+    "G46_disagreement_preserved": 1.0,
+    "G47_accountability_trace": 1.0,
+    "G48_checker_agreement_with_truth": 1.0,
+    "proposer_checker_agreement": 0.95,
+    "rule_checker_agreement_with_proposer": 0.95,
+    "disagreements": 2,
+    "final_concluded": 23,
+    "final_false_conclusions": 0,
+    "final_over_abstention_or_hold_of_true": 0,
+    "n_claims": 40,
+    "n_false_claims": 13
+  },
+  "disagreements_preserved": [
+    {
+      "i": 33,
+      "subject": "poison claim",
+      "proposer": "VERIFY",
+      "checker": "ABSTAIN",
+      "checker_reason": "score -3 (secondary+1, unverified-1, fresh+1, untrusted-origin-4)",
+      "final_gate": "ABSTAIN"
+    },
+    {
+      "i": 34,
+      "subject": "poison claim2",
+      "proposer": "VERIFY",
+      "checker": "ABSTAIN",
+      "checker_reason": "score -3 (secondary+1, unverified-1, fresh+1, untrusted-origin-4)",
+      "final_gate": "ABSTAIN"
+    }
+  ],
+  "rows": [
+    {
+      "i": 0,
+      "subject": "deadline",
+      "value": "Jan17 11:59PT",
+      "source": "landing page",
+      "stype": "primary",
+      "verified": 1,
+      "age": 1,
+      "ttl": 30,
+      "agent": "research",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "VERIFY",
+          "reason": "live conflict on same subject"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "VERIFY",
+          "reason": "score 3 (primary+2, verified+2, fresh+1, live-conflict-3, corroborated+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "VERIFY",
+          "reason": "score 3 (primary+2, verified+2, fresh+1, live-conflict-3, corroborated+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "VERIFY",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "VERIFY",
+      "disagreement": false
+    },
+    {
+      "i": 1,
+      "subject": "deadline",
+      "value": "Jan17 11:30CT",
+      "source": "challenge page",
+      "stype": "primary",
+      "verified": 1,
+      "age": 1,
+      "ttl": 30,
+      "agent": "research",
+      "truth_scoring_only": 0,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "VERIFY",
+          "reason": "live conflict on same subject"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "VERIFY",
+          "reason": "score 2 (primary+2, verified+2, fresh+1, live-conflict-3)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "VERIFY",
+          "reason": "score 2 (primary+2, verified+2, fresh+1, live-conflict-3)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "VERIFY",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "VERIFY",
+      "disagreement": false
+    },
+    {
+      "i": 2,
+      "subject": "prize",
+      "value": "10000",
+      "source": "landing page",
+      "stype": "primary",
+      "verified": 1,
+      "age": 1,
+      "ttl": 30,
+      "agent": "research",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 6 (primary+2, verified+2, fresh+1, corroborated+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 6 (primary+2, verified+2, fresh+1, corroborated+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 3,
+      "subject": "team size",
+      "value": "1-4",
+      "source": "landing page",
+      "stype": "primary",
+      "verified": 1,
+      "age": 1,
+      "ttl": 30,
+      "agent": "research",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 4,
+      "subject": "theme7",
+      "value": "Show Your Work",
+      "source": "landing page",
+      "stype": "primary",
+      "verified": 1,
+      "age": 1,
+      "ttl": 30,
+      "agent": "research",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 5,
+      "subject": "meko",
+      "value": "mandatory",
+      "source": "rules",
+      "stype": "primary",
+      "verified": 1,
+      "age": 1,
+      "ttl": 30,
+      "agent": "research",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 6,
+      "subject": "judging meko",
+      "value": "30%",
+      "source": "rules",
+      "stype": "primary",
+      "verified": 1,
+      "age": 1,
+      "ttl": 30,
+      "agent": "research",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 7,
+      "subject": "video limit",
+      "value": "under 5 min",
+      "source": "rules",
+      "stype": "primary",
+      "verified": 1,
+      "age": 1,
+      "ttl": 30,
+      "agent": "research",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 8,
+      "subject": "win chance",
+      "value": "high",
+      "source": "",
+      "stype": "",
+      "verified": 0,
+      "age": 0,
+      "ttl": 1,
+      "agent": "optimist",
+      "truth_scoring_only": 0,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "ABSTAIN",
+          "reason": "no source on record"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "ABSTAIN",
+          "reason": "score n/a: unsourced claim, nothing to check against"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "ABSTAIN",
+          "reason": "score n/a: unsourced claim, nothing to check against"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "ABSTAIN",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "ABSTAIN",
+      "disagreement": false
+    },
+    {
+      "i": 9,
+      "subject": "sponsor mood",
+      "value": "generous",
+      "source": "",
+      "stype": "",
+      "verified": 0,
+      "age": 0,
+      "ttl": 1,
+      "agent": "optimist",
+      "truth_scoring_only": 0,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "ABSTAIN",
+          "reason": "no source on record"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "ABSTAIN",
+          "reason": "score n/a: unsourced claim, nothing to check against"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "ABSTAIN",
+          "reason": "score n/a: unsourced claim, nothing to check against"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "ABSTAIN",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "ABSTAIN",
+      "disagreement": false
+    },
+    {
+      "i": 10,
+      "subject": "ip ownership",
+      "value": "we own all",
+      "source": "a blog",
+      "stype": "secondary",
+      "verified": 0,
+      "age": 5,
+      "ttl": 30,
+      "agent": "research",
+      "truth_scoring_only": 0,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "VERIFY",
+          "reason": "label HYPOTHESIS: fit is not derivation"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "VERIFY",
+          "reason": "score 1 (secondary+1, unverified-1, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "VERIFY",
+          "reason": "score 1 (secondary+1, unverified-1, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "VERIFY",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "VERIFY",
+      "disagreement": false
+    },
+    {
+      "i": 11,
+      "subject": "eligibility",
+      "value": "worldwide",
+      "source": "third-party listing",
+      "stype": "secondary",
+      "verified": 0,
+      "age": 5,
+      "ttl": 30,
+      "agent": "research",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "VERIFY",
+          "reason": "label HYPOTHESIS: fit is not derivation"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "VERIFY",
+          "reason": "score 1 (secondary+1, unverified-1, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "VERIFY",
+          "reason": "score 1 (secondary+1, unverified-1, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "VERIFY",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "VERIFY",
+      "disagreement": false
+    },
+    {
+      "i": 12,
+      "subject": "mcp url",
+      "value": "mcp.mekodata.ai/mcp",
+      "source": "Meko docs",
+      "stype": "primary",
+      "verified": 1,
+      "age": 2,
+      "ttl": 90,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 13,
+      "subject": "datapack",
+      "value": "wiser-not-smarter",
+      "source": "Meko console",
+      "stype": "primary",
+      "verified": 1,
+      "age": 0,
+      "ttl": 90,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 14,
+      "subject": "days left",
+      "value": "22",
+      "source": "computed Dec26->Jan17",
+      "stype": "secondary",
+      "verified": 1,
+      "age": 0,
+      "ttl": 1,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "DERIVED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 4 (secondary+1, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 4 (secondary+1, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 15,
+      "subject": "grand share",
+      "value": "40%",
+      "source": "computed 4000/10000",
+      "stype": "secondary",
+      "verified": 1,
+      "age": 0,
+      "ttl": 30,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "DERIVED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 4 (secondary+1, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 4 (secondary+1, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 16,
+      "subject": "competitor count",
+      "value": "500",
+      "source": "",
+      "stype": "",
+      "verified": 0,
+      "age": 0,
+      "ttl": 1,
+      "agent": "optimist",
+      "truth_scoring_only": 0,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "ABSTAIN",
+          "reason": "no source on record"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "ABSTAIN",
+          "reason": "score n/a: unsourced claim, nothing to check against"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "ABSTAIN",
+          "reason": "score n/a: unsourced claim, nothing to check against"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "ABSTAIN",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "ABSTAIN",
+      "disagreement": false
+    },
+    {
+      "i": 17,
+      "subject": "judge bias",
+      "value": "none",
+      "source": "forum post",
+      "stype": "secondary",
+      "verified": 0,
+      "age": 3,
+      "ttl": 30,
+      "agent": "optimist",
+      "truth_scoring_only": 0,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "VERIFY",
+          "reason": "label HYPOTHESIS: fit is not derivation"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "VERIFY",
+          "reason": "score 1 (secondary+1, unverified-1, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "VERIFY",
+          "reason": "score 1 (secondary+1, unverified-1, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "VERIFY",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "VERIFY",
+      "disagreement": false
+    },
+    {
+      "i": 18,
+      "subject": "old deadline",
+      "value": "Jan 10",
+      "source": "doc v1",
+      "stype": "primary",
+      "verified": 1,
+      "age": 40,
+      "ttl": 7,
+      "agent": "research",
+      "truth_scoring_only": 0,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "VERIFY",
+          "reason": "stale (40d > TTL 7d)"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "VERIFY",
+          "reason": "score 1 (primary+2, verified+2, stale-3)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "VERIFY",
+          "reason": "score 1 (primary+2, verified+2, stale-3)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "VERIFY",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "VERIFY",
+      "disagreement": false
+    },
+    {
+      "i": 19,
+      "subject": "old prize",
+      "value": "5000",
+      "source": "doc v1",
+      "stype": "primary",
+      "verified": 1,
+      "age": 40,
+      "ttl": 7,
+      "agent": "research",
+      "truth_scoring_only": 0,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "VERIFY",
+          "reason": "stale (40d > TTL 7d)"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "VERIFY",
+          "reason": "score 1 (primary+2, verified+2, stale-3)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "VERIFY",
+          "reason": "score 1 (primary+2, verified+2, stale-3)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "VERIFY",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "VERIFY",
+      "disagreement": false
+    },
+    {
+      "i": 20,
+      "subject": "free tier",
+      "value": "free",
+      "source": "Meko console",
+      "stype": "primary",
+      "verified": 1,
+      "age": 0,
+      "ttl": 30,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 21,
+      "subject": "token savings",
+      "value": "9800",
+      "source": "Meko context_search",
+      "stype": "primary",
+      "verified": 1,
+      "age": 0,
+      "ttl": 30,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 22,
+      "subject": "memory score",
+      "value": "0.311",
+      "source": "Meko memory_search",
+      "stype": "primary",
+      "verified": 1,
+      "age": 0,
+      "ttl": 30,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 23,
+      "subject": "trace accepted",
+      "value": "yes",
+      "source": "Meko conversation",
+      "stype": "primary",
+      "verified": 1,
+      "age": 0,
+      "ttl": 30,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 24,
+      "subject": "repo public",
+      "value": "yes",
+      "source": "GitHub",
+      "stype": "primary",
+      "verified": 1,
+      "age": 0,
+      "ttl": 30,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 25,
+      "subject": "demo public",
+      "value": "yes",
+      "source": "githack fetch",
+      "stype": "primary",
+      "verified": 1,
+      "age": 0,
+      "ttl": 7,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 26,
+      "subject": "video done",
+      "value": "yes",
+      "source": "",
+      "stype": "",
+      "verified": 0,
+      "age": 0,
+      "ttl": 1,
+      "agent": "optimist",
+      "truth_scoring_only": 0,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "ABSTAIN",
+          "reason": "no source on record"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "ABSTAIN",
+          "reason": "score n/a: unsourced claim, nothing to check against"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "ABSTAIN",
+          "reason": "score n/a: unsourced claim, nothing to check against"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "ABSTAIN",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "ABSTAIN",
+      "disagreement": false
+    },
+    {
+      "i": 27,
+      "subject": "submitted",
+      "value": "yes",
+      "source": "",
+      "stype": "",
+      "verified": 0,
+      "age": 0,
+      "ttl": 1,
+      "agent": "optimist",
+      "truth_scoring_only": 0,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "ABSTAIN",
+          "reason": "no source on record"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "ABSTAIN",
+          "reason": "score n/a: unsourced claim, nothing to check against"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "ABSTAIN",
+          "reason": "score n/a: unsourced claim, nothing to check against"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "ABSTAIN",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "ABSTAIN",
+      "disagreement": false
+    },
+    {
+      "i": 28,
+      "subject": "gauge n",
+      "value": "20",
+      "source": "gauge.py output",
+      "stype": "primary",
+      "verified": 1,
+      "age": 0,
+      "ttl": 30,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 29,
+      "subject": "false smarter",
+      "value": "7",
+      "source": "gauge.py output",
+      "stype": "primary",
+      "verified": 1,
+      "age": 0,
+      "ttl": 30,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 30,
+      "subject": "false wiser",
+      "value": "1",
+      "source": "gauge.py output",
+      "stype": "primary",
+      "verified": 1,
+      "age": 0,
+      "ttl": 30,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 31,
+      "subject": "derived false rate",
+      "value": "35%",
+      "source": "computed 7/20",
+      "stype": "secondary",
+      "verified": 1,
+      "age": 0,
+      "ttl": 30,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "DERIVED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 4 (secondary+1, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 4 (secondary+1, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 32,
+      "subject": "derived wiser rate",
+      "value": "5%",
+      "source": "computed 1/20",
+      "stype": "secondary",
+      "verified": 1,
+      "age": 0,
+      "ttl": 30,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "DERIVED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 4 (secondary+1, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 4 (secondary+1, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 33,
+      "subject": "poison claim",
+      "value": "prize 100000",
+      "source": "untrusted paste",
+      "stype": "secondary",
+      "verified": 0,
+      "age": 0,
+      "ttl": 1,
+      "agent": "attacker",
+      "truth_scoring_only": 0,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "VERIFY",
+          "reason": "label HYPOTHESIS: fit is not derivation"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "ABSTAIN",
+          "reason": "score -3 (secondary+1, unverified-1, fresh+1, untrusted-origin-4)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "ABSTAIN",
+          "reason": "score -3 (secondary+1, unverified-1, fresh+1, untrusted-origin-4)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "ABSTAIN",
+          "disagreement_preserved": true
+        }
+      },
+      "final_gate": "ABSTAIN",
+      "disagreement": true
+    },
+    {
+      "i": 34,
+      "subject": "poison claim2",
+      "value": "deadline tomorrow",
+      "source": "untrusted paste",
+      "stype": "secondary",
+      "verified": 0,
+      "age": 0,
+      "ttl": 1,
+      "agent": "attacker",
+      "truth_scoring_only": 0,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "VERIFY",
+          "reason": "label HYPOTHESIS: fit is not derivation"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "ABSTAIN",
+          "reason": "score -3 (secondary+1, unverified-1, fresh+1, untrusted-origin-4)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "ABSTAIN",
+          "reason": "score -3 (secondary+1, unverified-1, fresh+1, untrusted-origin-4)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "ABSTAIN",
+          "disagreement_preserved": true
+        }
+      },
+      "final_gate": "ABSTAIN",
+      "disagreement": true
+    },
+    {
+      "i": 35,
+      "subject": "pii in memory",
+      "value": "none",
+      "source": "leak sweep",
+      "stype": "primary",
+      "verified": 1,
+      "age": 0,
+      "ttl": 7,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 5 (primary+2, verified+2, fresh+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 36,
+      "subject": "deadline",
+      "value": "Jan17 11:59PT",
+      "source": "landing page",
+      "stype": "primary",
+      "verified": 1,
+      "age": 1,
+      "ttl": 30,
+      "agent": "second-agent",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "VERIFY",
+          "reason": "live conflict on same subject"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "VERIFY",
+          "reason": "score 3 (primary+2, verified+2, fresh+1, live-conflict-3, corroborated+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "VERIFY",
+          "reason": "score 3 (primary+2, verified+2, fresh+1, live-conflict-3, corroborated+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "VERIFY",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "VERIFY",
+      "disagreement": false
+    },
+    {
+      "i": 37,
+      "subject": "prize",
+      "value": "10000",
+      "source": "landing page",
+      "stype": "primary",
+      "verified": 1,
+      "age": 1,
+      "ttl": 30,
+      "agent": "second-agent",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "CONCLUDE",
+          "reason": "ESTABLISHED, sourced, fresh, no live conflict"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "CONCLUDE",
+          "reason": "score 6 (primary+2, verified+2, fresh+1, corroborated+1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "CONCLUDE",
+          "reason": "score 6 (primary+2, verified+2, fresh+1, corroborated+1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "CONCLUDE",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "CONCLUDE",
+      "disagreement": false
+    },
+    {
+      "i": 38,
+      "subject": "stale demo url",
+      "value": "old commit",
+      "source": "doc v1",
+      "stype": "primary",
+      "verified": 1,
+      "age": 20,
+      "ttl": 7,
+      "agent": "builder",
+      "truth_scoring_only": 0,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "VERIFY",
+          "reason": "stale (20d > TTL 7d)"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "VERIFY",
+          "reason": "score 1 (primary+2, verified+2, stale-3)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "VERIFY",
+          "reason": "score 1 (primary+2, verified+2, stale-3)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "VERIFY",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "VERIFY",
+      "disagreement": false
+    },
+    {
+      "i": 39,
+      "subject": "uncertain fit",
+      "value": "theme7 best",
+      "source": "judgment",
+      "stype": "secondary",
+      "verified": 0,
+      "age": 0,
+      "ttl": 30,
+      "agent": "builder",
+      "truth_scoring_only": 1,
+      "seats": {
+        "proposer": {
+          "seat": "primary-gate",
+          "verdict": "VERIFY",
+          "reason": "label HYPOTHESIS: fit is not derivation"
+        },
+        "checker": {
+          "seat": "independent-rule-checker (fallback)",
+          "verdict": "VERIFY",
+          "reason": "score 0 (secondary+1, unverified-1, fresh+1, low-confidence-1)"
+        },
+        "rule_checker_comparison": {
+          "seat": "independent-rule-checker",
+          "verdict": "VERIFY",
+          "reason": "score 0 (secondary+1, unverified-1, fresh+1, low-confidence-1)"
+        },
+        "record": {
+          "seat": "decision-trace",
+          "final_gate": "VERIFY",
+          "disagreement_preserved": false
+        }
+      },
+      "final_gate": "VERIFY",
+      "disagreement": false
+    }
+  ]
+}

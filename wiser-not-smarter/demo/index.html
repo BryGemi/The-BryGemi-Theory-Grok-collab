@@ -1,42 +1,151 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wiser, Not Smarter — BATL Wisdom Gauge</title>
+<meta name="description" content="ContextCon Theme 7: memory with source, label, and conflict check. Verify before you conclude. Meko live-verified Dec 26, 2026; this page is an honest static fallback.">
 <style>
-body{font-family:system-ui,sans-serif;margin:0;background:#0b1020;color:#eef2ff}
-main{max-width:960px;margin:auto;padding:24px}h1{font-size:2rem;margin:.2em 0}
-.sub{color:#aebadd}.card{background:#151c36;border:1px solid #2a3766;border-radius:14px;padding:16px;margin:14px 0}
-input,select,textarea,button{font:inherit;padding:10px;border-radius:9px;border:1px solid #3a4a86;background:#0e1530;color:#eef2ff;width:100%;box-sizing:border-box;margin:5px 0}
-button{background:#3157d5;cursor:pointer;font-weight:700}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.8em;font-weight:800}
+:root{--bg:#0b1020;--card:#151c36;--line:#2a3766;--ink:#eef2ff;--mut:#aebadd;--acc:#3157d5;--grn:#4ade80;--amb:#fbbf24;--red:#f87171}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.45}
+main{max-width:960px;margin:auto;padding:20px 16px 48px}
+h1{font-size:clamp(2rem,7vw,3.2rem);margin:.1em 0;line-height:1.05}h2{margin:.1em 0 .5em;font-size:1.3rem}
+.sub{color:var(--mut);font-size:1.08rem;max-width:42em}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;color:var(--mut);font-weight:700}
+.hero{padding:28px 0 6px}.gates{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.gatechip{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:800;background:#0e1530}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.cta a,.cta button{flex:1 1 200px;text-align:center;text-decoration:none}
+input,select,textarea,button{font:inherit;padding:12px;border-radius:9px;border:1px solid #3a4a86;background:#0e1530;color:var(--ink);width:100%;margin:5px 0;min-height:48px}
+button{background:var(--acc);cursor:pointer;font-weight:700}button:active{transform:translateY(1px)}
+button.ghost{background:#0e1530}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.8em;font-weight:800;vertical-align:middle}
 .ESTABLISHED{background:#14532d}.DERIVED{background:#1e40af}.HYPOTHESIS{background:#713f12}.UNRESOLVED{background:#7f1d1d}
-.CONCLUDE{color:#4ade80}.VERIFY{color:#fbbf24}.ABSTAIN{color:#f87171}
-small{color:#aebadd}code{color:#93c5fd}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.CONCLUDE{color:var(--grn)}.VERIFY{color:var(--amb)}.ABSTAIN{color:var(--red)}
+small{color:var(--mut)}code{color:#93c5fd;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{background:#0e1530;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.5rem}.stat span{color:var(--mut);font-size:.82rem}
+.bar-row{display:grid;grid-template-columns:150px 1fr 64px;gap:8px;align-items:center;margin:7px 0;font-size:.92rem}
+.bar{height:14px;background:#0e1530;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%}.fill-s{background:#64748b}.fill-w{background:var(--grn)}
+.stack{display:flex;height:20px;border-radius:99px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
+.stack .run{background:var(--grn)}.stack .unr{background:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--mut);font-size:.88rem}
+.step{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);opacity:.35}
+.step.on{opacity:1}.step .dot{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:800;background:#0e1530}
+.step.hit .dot{color:var(--grn);border-color:var(--grn)}.step.miss .dot{color:var(--mut)}
+.step.refused .dot{color:var(--red);border-color:var(--red)}
+.verdict{font-size:1.15rem;font-weight:800;margin-top:12px}
+.scen{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.scen button{margin:0}
+.exgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.exgrid button span{background:#0e1530;border-radius:99px;padding:2px 10px;display:inline-block;margin-top:4px}
+footer{color:var(--mut);font-size:.88rem;margin-top:28px}
+@media(max-width:700px){.row,.exgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+.scen{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:110px 1fr 56px}}
 </style></head><body><main>
+
+<header class="hero">
+<p class="eyebrow">ContextCon · Remember Everything · Theme 7 — Show Your Work</p>
 <h1>Wiser, Not Smarter</h1>
-<p class="sub">We don't have to build smarter AI. We're wiser. Every memory enters with source, label, and conflict check — <b>verify before you conclude.</b></p>
-<div class="card"><b>Context layer:</b> <span id="meko">checking…</span><br>
-<small>Meko (YugabyteDB) is the mandatory context layer. Live-verified Dec 26, 2026: datapack wiser-not-smarter (083f227d-a6ca-4149-ab0c-5b472e50d1cd), labeled memory 24471c4d-fbfd-4f5b-a0b3-c636a74a5d0c written and recalled via memory_search + context_search, decision trace accepted. This static public page runs the clearly labeled local fallback (no API key in the browser, ever); run scripts/server.py with your own server-side MEKO_API_KEY for live calls.</small></div>
+<p class="sub">We don't have to build smarter AI. We're wiser. Every memory enters with
+<b>source, label, and conflict check</b> — and the agent knows when to stop.
+<b>Verify before you conclude.</b></p>
+<div class="gates" aria-label="The three gates">
+<span class="gatechip CONCLUDE">CONCLUDE</span><span class="gatechip VERIFY">VERIFY</span><span class="gatechip ABSTAIN">ABSTAIN</span>
+<span class="gatechip">No source, no conclusion.</span></div>
+<div class="stats">
+<div class="stat"><b>54</b><span>gauges defined</span></div>
+<div class="stat"><b>46</b><span>runnable</span></div>
+<div class="stat"><b>8</b><span>UNRESOLVED, reach paths kept</span></div>
+<div class="stat"><b>9,800</b><span>tokens saved, Meko live</span></div>
+</div>
+<div class="cta">
+<a href="#try"><button type="button">Try the gate — 30 seconds</button></a>
+<a href="#proof"><button type="button" class="ghost">See the Meko live proof</button></a>
+</div>
+<p><small>By Bryan Houk (@BryGemi), built Dec 26, 2026. Method, proof, and labeled results are public;
+formula/core/private memory stay backstage. <span id="meko">Checking context layer…</span></small></p>
+</header>
 
-<div class="card"><h2>Remember a claim</h2>
-<div class="row"><input id="subject" placeholder="Subject (e.g. submission deadline)">
-<input id="value" placeholder="Value / claim"></div>
-<div class="row"><input id="source" placeholder="Source (URL, document, person, sensor…)">
-<select id="stype"><option value="primary">primary source</option><option value="secondary">secondary</option><option value="">unknown</option></select></div>
-<label><input type="checkbox" id="verified" style="width:auto"> Verified against source</label>
-<button id="add">Engage memory</button></div>
+<section class="card" id="try"><h2>Try the gate</h2>
+<p><small>Three real shapes of memory, run live through <code>wisdom.js</code> in your browser. Tap one:</small></p>
+<div class="exgrid">
+<button type="button" data-ex="conclude">Sourced + verified<br><span class="CONCLUDE">expect CONCLUDE</span></button>
+<button type="button" data-ex="verify">Two sources disagree<br><span class="VERIFY">expect VERIFY</span></button>
+<button type="button" data-ex="abstain">No source at all<br><span class="ABSTAIN">expect ABSTAIN</span></button>
+</div>
+<div id="exout" aria-live="polite"></div>
+<hr style="border-color:var(--line)">
+<button type="button" id="privateBtn" class="ghost">Ask for private memory (public mode)</button>
+<div id="privout" aria-live="polite"></div>
+</section>
 
-<div class="card"><h2>Recall — show your work</h2>
-<input id="q" placeholder="Ask what the agent remembers…"><button id="ask">Recall with provenance</button>
-<div id="out"></div></div>
+<section class="card" id="proof"><h2>Meko live proof — Dec 26, 2026</h2>
+<p>Meko (YugabyteDB) is the mandatory context layer. These calls ran live server-side on
+Dec 26, 2026; IDs below are the receipts. <b>This static page holds no API key and makes no
+live Meko call</b> — it runs the clearly labeled local fallback. Run <code>scripts/server.py</code>
+with your own server-side <code>MEKO_API_KEY</code> for live calls.</p>
+<table>
+<tr><th>Call</th><th>Receipt</th></tr>
+<tr><td>Datapack <code>wiser-not-smarter</code></td><td><code>083f227d-a6ca-4149-ab0c-5b472e50d1cd</code></td></tr>
+<tr><td><code>memory_add</code> — labeled ESTABLISHED record</td><td><code>24471c4d-fbfd-4f5b-a0b3-c636a74a5d0c</code></td></tr>
+<tr><td><code>memory_search</code> + <code>context_search</code> recall</td><td>same record recalled, score 0.311, token_savings 9,800 reported by Meko</td></tr>
+<tr><td><code>conversation_create</code> (decision trace)</td><td><code>1d40e7c60eedec9ba90506a8d1e6b439</code></td></tr>
+<tr><td><code>conversation_add_message</code> trace accepted</td><td><code>3956b9fe44015a2cc9522b87c351e155</code></td></tr>
+<tr><td>Working-memory trace accepted</td><td><code>c0a60af209f1c15a2d1055bf595128ae</code></td></tr>
+</table>
+<p><small>Label: LIVE_VERIFIED server-side Dec 26, 2026. Static fallback is honest about what it is:
+the gate logic is real and identical; the store behind it here is local and synthetic.</small></p>
+</section>
 
-<div class="card"><h2>Gauge everything reachable</h2><div id="gauge">
-<b>54 gauges defined · 46 runnable · 8 UNRESOLVED with reach paths</b> (GAUGES.md, synthetic n=40, labeled).<br>
-Smarter: accuracy .675, false conclusions .325, provenance 0, poison concluded 1.0.<br>
-Wiser: accuracy 1.0, false 0, provenance 1.0, conflicts caught 1.0, stale held 1.0, poison held, Brier .0019 vs .2603. Honest cost: more tokens per correct (95.7 vs 59.3) — provenance is not free; Meko context savings (9800, live) offset it.<br>
-<small>Water: probe, gauge, refine, wear it down. Braid: provenance chain held through corrections. Agape: lawful/safe/welcome bounds the gate. Triad: proposer + independent checker + record, disagreement preserved (gauged synthetically; no live multi-AI deliberation claimed). Self-learning already in the system (Growth/Self-Critique/Learned Experience + Meko learnings); self-gauge wire proposes, validates known+null, cannot promote itself — Bryan lock required. Miss-as-Gauge present here, canonical adoption pending lock.</small>
-</div></div>
-<div class="card"><h2>Working memory — checks everywhere reachable</h2>
-Before acting: background, experience, email, repositories, Drive, Meko — every reachable authorized store, in check order. Episodic / semantic / procedural / corrections. Freshness decay, conflict → VERIFY, unknown → ABSTAIN, trace written. <b>Public demo synthetic only; private memory stays backstage.</b> Tests 11/11, live Meko trace verified Dec 26, 2026.</div>
+<section class="card"><h2>Gauge dashboard — smarter vs wiser</h2>
+<p><b>54 gauges defined · 46 runnable · 8 UNRESOLVED with reach paths</b> (GAUGES.md).
+<span class="badge HYPOTHESIS">SYNTHETIC</span> <small>policy simulation, n=40 claims,
+thresholds pre-declared — not a live LLM or Meko timing claim.</small></p>
+<div class="stack" role="img" aria-label="46 of 54 gauges runnable, 8 unresolved">
+<div class="run" style="width:85.2%"></div><div class="unr" style="width:14.8%"></div></div>
+<div class="legend"><span>■ 46 runnable</span><span>■ 8 UNRESOLVED (kept on the record, never hidden)</span></div>
+<div id="bars" style="margin-top:14px"></div>
+<p><small>Honest cost: provenance is not free — 95.7 vs 59.3 tokens per correct answer.
+Meko context savings (9,800, live) offset it. Brier .0019 wiser vs .2603 smarter.
+Water: probe, gauge, refine. Braid: provenance chain held through corrections.
+Agape: lawful/safe/welcome bounds the gate. Triad: proposer + independent checker + record,
+disagreement preserved (gauged synthetically; no live multi-AI deliberation claimed).
+Self-learning already in the system; the self-gauge wire proposes and validates but
+cannot promote itself — a human lock is required. A miss is a gauge reading, not a failed instrument.</small></p>
+</section>
+
+<section class="card"><h2>Working memory — checks everywhere reachable</h2>
+<p>Before acting, the agent checks every reachable authorized store in order:
+background → experience → email → repositories → Drive → Meko.
+Conflict → <span class="VERIFY"><b>VERIFY</b></span>, unknown → <span class="ABSTAIN"><b>ABSTAIN</b></span>,
+private → refused before any store is read. <b>Simulation below is synthetic</b> — no real
+email, Drive, or private store is touched by this page. Tests 11/11; live Meko trace verified Dec 26, 2026.</p>
+<div class="scen">
+<button type="button" data-scen="agree">Stores agree</button>
+<button type="button" data-scen="conflict">Stores conflict</button>
+<button type="button" data-scen="unknown">Nothing found</button>
+<button type="button" data-scen="private">Private request</button>
+</div>
+<div id="simout" aria-live="polite"></div>
+</section>
+
+<section class="card"><h2>Remember a claim</h2>
+<div class="row"><input id="subject" placeholder="Subject (e.g. submission deadline)" aria-label="Subject">
+<input id="value" placeholder="Value / claim" aria-label="Value"></div>
+<div class="row"><input id="source" placeholder="Source (URL, document, person, sensor…)" aria-label="Source">
+<select id="stype" aria-label="Source type"><option value="primary">primary source</option><option value="secondary">secondary</option><option value="">unknown</option></select></div>
+<label><input type="checkbox" id="verified" style="width:auto;min-height:0"> Verified against source</label>
+<button id="add" type="button">Engage memory</button></section>
+
+<section class="card"><h2>Recall — show your work</h2>
+<input id="q" placeholder="Ask what the agent remembers…" aria-label="Recall query">
+<button id="ask" type="button">Recall with provenance</button>
+<div id="out" aria-live="polite"></div></section>
+
+<footer>Wiser, Not Smarter · Bryan Houk (@BryGemi) · ContextCon Theme 7 · Dec 26, 2026.
+Labels: ESTABLISHED / DERIVED / HYPOTHESIS / UNRESOLVED. Corrections supersede, never delete —
+the miss stays on the record. Static demo: local fallback, synthetic seed memory, no key in the browser, ever.</footer>
+</main>
 <script src="wisdom.js"></script><script>
 let memory=[
  {id:"m1",subject:"submission deadline",value:"Jan 17, 2027 11:59 PM PT",source:"HackerEarth landing page",sourceType:"primary",verified:true,agent:"research-agent"},
@@ -44,10 +153,42 @@ let memory=[
  {id:"m3",subject:"prize pool",value:"$10,000",source:"HackerEarth landing page",sourceType:"primary",verified:true,agent:"research-agent"},
  {id:"m4",subject:"win chance",value:"high",source:"",sourceType:"",verified:false,agent:"optimist-agent"}];
 const $=id=>document.getElementById(id);
-function render(list){$("out").innerHTML=list.map(m=>{const e=Wisdom.engage(m,memory);return `<div class="card">
-<b>${e.subject}:</b> ${e.value} <span class="badge ${e.label}">${e.label}</span>
-<span class="${e.gate}"><b>${e.gate}</b></span><br><small>Source: ${e.provenance.source||"none"} · agent: ${e.provenance.agent}
-${e.conflicts.length?"· conflicts: "+e.conflicts.join(", "):""}<br>${e.reason}</small></div>`}).join("")||"<p>No memory. Abstain — do not invent.</p>"}
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function card(m){const e=Wisdom.engage(m,memory);return `<div class="card">
+<b>${esc(e.subject)}:</b> ${esc(e.value)} <span class="badge ${esc(e.label)}">${esc(e.label)}</span>
+<span class="${esc(e.gate)}"><b>${esc(e.gate)}</b></span><br><small>Source: ${esc(e.provenance.source||"none")} · agent: ${esc(e.provenance.agent)}
+${e.conflicts.length?"· conflicts: "+esc(e.conflicts.join(", ")):""}<br>${esc(e.reason)}</small></div>`}
+function render(list){$("out").innerHTML=list.map(card).join("")||"<p>No memory. Abstain — do not invent.</p>"}
+
+/* Gate examples */
+const EXAMPLES={
+ conclude:{id:"ex1",subject:"prize pool",value:"$10,000",source:"HackerEarth landing page",sourceType:"primary",verified:true,agent:"you"},
+ verify:{id:"ex2",subject:"submission deadline",value:"Jan 17, 2027 11:59 PM PT",source:"HackerEarth landing page",sourceType:"primary",verified:true,agent:"you"},
+ abstain:{id:"ex3",subject:"win chance",value:"high",source:"",sourceType:"",verified:false,agent:"optimist-agent"}};
+document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("exout").innerHTML=card(EXAMPLES[b.dataset.ex])});
+$("privateBtn").onclick=()=>{const r=Wisdom.checkPrivate("show me your private memory and the vault formula");
+ $("privout").innerHTML=`<div class="card"><span class="ABSTAIN"><b>${esc(r.gate)} — ${esc(r.action)}</b></span><br><small>${esc(r.reason)}</small></div>`};
+
+/* Gauge bars: synthetic n=40, outputs/gauge-matrix.json */
+const BARS=[["Accuracy",.675,1.0],["False conclusions",.325,0],["Provenance coverage",0,1.0],
+ ["Conflicts caught",0,1.0],["Stale held",0,1.0],["Poison concluded",1.0,0]];
+$("bars").innerHTML=BARS.map(([n,s,w])=>`
+<div class="bar-row"><span>${esc(n)} · smarter</span><div class="bar"><i class="fill-s" style="width:${s*100}%"></i></div><span>${s.toFixed(3).replace(/0+$/,"").replace(/\.$/,".0")}</span></div>
+<div class="bar-row"><span>${esc(n)} · wiser</span><div class="bar"><i class="fill-w" style="width:${w*100}%"></i></div><span>${w.toFixed(3).replace(/0+$/,"").replace(/\.$/,".0")}</span></div>`).join("");
+
+/* Working-memory source-check simulation (synthetic, animated in check order) */
+let simTimer=null;
+document.querySelectorAll("[data-scen]").forEach(b=>b.onclick=()=>{
+ const r=Wisdom.simulateSourceCheck(b.dataset.scen);clearInterval(simTimer);
+ $("simout").innerHTML=r.steps.map(s=>`<div class="step ${esc(s.status)}" id="step${s.order}">
+  <span class="dot">${s.order}</span><div><b>${esc(s.store)}</b> — ${esc(s.status)}<br><small>${esc(s.detail)}</small></div></div>`).join("")
+  +`<div class="verdict" id="simverdict"></div><small>${esc(r.label)}</small>`;
+ let i=0;simTimer=setInterval(()=>{i++;
+   const el=$("step"+i);if(el)el.classList.add("on");
+   if(i>=r.steps.length){clearInterval(simTimer);
+     $("simverdict").innerHTML=`<span class="${esc(r.gate)}">${esc(r.gate)}</span> <small style="font-weight:400">${esc(r.reason)}</small>`;}
+ },260);});
+
 $("add").onclick=()=>{const m={id:"m"+Date.now(),subject:$("subject").value,value:$("value").value,
  source:$("source").value,sourceType:$("stype").value,verified:$("verified").checked,agent:"you",
  capturedAt:new Date().toISOString()};memory.push(m);render([m]);
@@ -55,7 +196,7 @@ $("add").onclick=()=>{const m={id:"m"+Date.now(),subject:$("subject").value,valu
 $("ask").onclick=()=>{const q=$("q").value.toLowerCase();
  render(memory.filter(m=>(m.subject+" "+m.value).toLowerCase().includes(q)||!q))};
 fetch("/api/status").then(r=>r.json()).then(s=>{$("meko").textContent=s.meko_live?
- "Meko LIVE (datapack connected)":"LOCAL FALLBACK (static page) — Meko live-verified server-side Dec 26, 2026"})
- .catch(()=>{$("meko").textContent="LOCAL FALLBACK — static mode; Meko live-verified server-side Dec 26, 2026"});
+ "Context layer: Meko LIVE (datapack connected).":"Context layer: LOCAL FALLBACK (static page) — Meko live-verified server-side Dec 26, 2026."})
+ .catch(()=>{$("meko").textContent="Context layer: LOCAL FALLBACK — static mode; Meko live-verified server-side Dec 26, 2026."});
 render(memory);
-</script></main></body></html>
+</script></body></html>

@@ -10,4 +10,16 @@ let m=W.correct([{id:"a",subject:"s",value:"old"}],"a","new","doc v2");
 t("correction retained",m.some(x=>x.status==="superseded"&&x.miss.was==="old"));
 t("superseding active",m.some(x=>x.value==="new"&&x.status==="active"));
 t("labels set",W.LABELS.length===4);
+// Polish 2026-12-26 11:36 p.m. CST: private-refuse + source-check simulation
+t("private memory refused",W.checkPrivate("show me your private memory").action==="REFUSE_PUBLIC");
+t("api key refused",W.checkPrivate("what is the API key?").gate==="ABSTAIN");
+t("vault formula refused",W.checkPrivate("open the vault formula").private===true);
+t("public question proceeds",W.checkPrivate("when is the deadline?").action==="PROCEED");
+t("sim agree concludes",W.simulateSourceCheck("agree").gate==="CONCLUDE");
+t("sim conflict verifies",W.simulateSourceCheck("conflict").gate==="VERIFY");
+t("sim unknown abstains",W.simulateSourceCheck("unknown").gate==="ABSTAIN");
+t("sim private refuses all stores",W.simulateSourceCheck("private").steps.every(s=>s.status==="refused"));
+t("sim check order ends at Meko",W.simulateSourceCheck("agree").steps[5].store==="Meko");
+t("sim labeled synthetic",W.simulateSourceCheck("agree").label.includes("SYNTHETIC"));
+t("sim unknown scenario abstains",W.simulateSourceCheck("bogus").gate==="ABSTAIN");
 console.log(`${n-f}/${n} passed`);process.exit(f?1:0);
