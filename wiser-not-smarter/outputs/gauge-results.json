@@ -10,7 +10,7 @@
     "conflicts_caught": 0,
     "provenance_coverage": 0.0,
     "label_accuracy": null,
-    "ms_proxy": 0.023
+    "ms_proxy": 0.021
   },
   "wiser": {
     "answered": 12,
@@ -20,7 +20,7 @@
     "conflicts_caught": 2,
     "provenance_coverage": 0.85,
     "label_accuracy": 1.0,
-    "ms_proxy": 0.098
+    "ms_proxy": 0.078
   },
   "correction_retained": true,
   "miss_calibration": "wiser false_conclusions counted above; every miss kept superseded, none deleted",

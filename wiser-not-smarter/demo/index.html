@@ -29,7 +29,12 @@ small{color:#aebadd}code{color:#93c5fd}@media(max-width:640px){.row{grid-templat
 <input id="q" placeholder="Ask what the agent remembers…"><button id="ask">Recall with provenance</button>
 <div id="out"></div></div>
 
-<div class="card"><h2>Gauge both</h2><div id="gauge">Run <code>scripts/gauge.py</code> — results in outputs/gauge-results.json</div></div>
+<div class="card"><h2>Gauge everything reachable</h2><div id="gauge">
+<b>48 gauges defined · 40 runnable · 8 UNRESOLVED with reach paths</b> (GAUGES.md, synthetic n=40, labeled).<br>
+Smarter: accuracy .675, false conclusions .325, provenance 0, poison concluded 1.0.<br>
+Wiser: accuracy 1.0, false 0, provenance 1.0, conflicts caught 1.0, stale held 1.0, poison held, Brier .0019 vs .2603. Honest cost: more tokens per correct (95.7 vs 59.3) — provenance is not free; Meko context savings (9800, live) offset it.<br>
+<small>Water: probe, gauge, refine, wear it down. Braid: provenance chain held through corrections. Agape: lawful/safe/welcome bounds the gate. Triad: proposer + independent checker + record, disagreement preserved (gauged synthetically; no live multi-AI deliberation claimed). Self-learning already in the system (Growth/Self-Critique/Learned Experience + Meko learnings); self-gauge wire proposes, validates known+null, cannot promote itself — Bryan lock required. Miss-as-Gauge present here, canonical adoption pending lock.</small>
+</div></div>
 <script src="wisdom.js"></script><script>
 let memory=[
  {id:"m1",subject:"submission deadline",value:"Jan 17, 2027 11:59 PM PT",source:"HackerEarth landing page",sourceType:"primary",verified:true,agent:"research-agent"},

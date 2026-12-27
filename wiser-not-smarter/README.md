@@ -37,3 +37,17 @@ Drink-only: method, proof, labeled results public. Formula/core/private architec
 - Repo: https://github.com/BryGemi/The-BryGemi-Theory-Grok-collab/tree/main/wiser-not-smarter
 - Live demo (static, local fallback labeled, no key in browser): https://raw.githack.com/BryGemi/The-BryGemi-Theory-Grok-collab/03e0f77c1773f897ab9912fc06604c46173b15be/wiser-not-smarter/demo/index.html
 - License: MIT for this repository's code/docs only; BATL core/formula excluded.
+
+## Gauge matrix + self-gauge loop (Dec 26, 2026, 11:04-11:07 p.m. CST)
+Bryan: as many gauges as definitions; anything mapped/reachable, define/map/gauge;
+system should learn/research/build its own gauge. **48 gauges defined, 40 runnable,
+8 UNRESOLVED with reach paths** — GAUGES.md + outputs/gauge-matrix.json,
+`python3 scripts/gauge_matrix.py` (synthetic n=40, thresholds pre-declared).
+Smarter accuracy .675/false .325/provenance 0; wiser 1.0/0/1.0, Brier .0019 vs .2603,
+honest token cost 95.7 vs 59.3 per correct. Triad AI-checking-AI gauges G45-G48.
+Self-learning already present (Growth Layer, Self-Critique, Learned Experience,
+bounded Auto-Adjust, Meko learnings loop); `scripts/self_gauge.py` is only the wire:
+propose -> research source -> draft spec -> known-case + null validation -> HYPOTHESIS
+until pass -> Bryan lock for canonical, never self-certifying. Tests 7/7 + 7/7.
+Concepts scope-fenced in CONCEPTS.md (Water/Braid/Agape/Triad named drink-level;
+Miss-as-Gauge in entry, canonical §46 lock pending; no live triad claimed).

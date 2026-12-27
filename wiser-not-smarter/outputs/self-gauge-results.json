@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-26",
+  "label": "DETERMINISTIC_PROTOTYPE_NOT_LIVE_MODEL",
+  "existing_loop": [
+    "BATL Growth Layer s43 noticing lacks/gap map/benchmark/Bryan locks",
+    "BATL Self-Critique Cycle s24",
+    "Learned Experience (map updates expectations, logged)",
+    "Auto-Adjust s22 bounded/logged/reversible",
+    "Extension Ladder s21",
+    "Meko learnings/self-learning loop (judging criterion) + memory_add/context_search/conversation traces live-verified Dec 26"
+  ],
+  "gap": "Entry had correction/gauge but no wire from noticed lack -> researched definition -> drafted gauge -> known+null validation -> Bryan lock. This module is that wire only.",
+  "results": [
+    {
+      "name": "stale-source risk",
+      "validation": {
+        "checks": {
+          "spec_complete": true,
+          "source_researched": true,
+          "known_cases_present": true,
+          "known_cases_pass": true,
+          "null_discriminates": true,
+          "non_constant": true,
+          "threshold_predeclared": true
+        },
+        "passed": true,
+        "label": "DERIVED",
+        "status": "VALIDATED_PROPOSAL",
+        "canonical": false,
+        "note": "Validated proposal only. Canonical promotion requires Bryan lock; system cannot self-certify."
+      },
+      "promote_without_lock": {
+        "promoted": false,
+        "reason": "no Bryan lock; validated proposal, not canonical (Growth Layer rule)"
+      },
+      "promote_with_lock": {
+        "promoted": true,
+        "reason": "Bryan lock recorded: DEMO_ONLY_NOT_A_REAL_LOCK",
+        "label": "ESTABLISHED"
+      }
+    },
+    {
+      "name": "vibes gauge",
+      "validation": {
+        "checks": {
+          "spec_complete": false,
+          "source_researched": false,
+          "known_cases_present": true,
+          "known_cases_pass": true,
+          "null_discriminates": false,
+          "non_constant": false,
+          "threshold_predeclared": true
+        },
+        "passed": false,
+        "label": "HYPOTHESIS",
+        "status": "REJECTED_OR_UNRESOLVED",
+        "canonical": false,
+        "note": "Validated proposal only. Canonical promotion requires Bryan lock; system cannot self-certify."
+      },
+      "promote_without_lock": {
+        "promoted": false,
+        "reason": "gauge not validated; stays HYPOTHESIS"
+      },
+      "promote_with_lock": {
+        "promoted": false,
+        "reason": "gauge not validated; stays HYPOTHESIS"
+      }
+    }
+  ]
+}
